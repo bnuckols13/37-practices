@@ -1,0 +1,105 @@
+{
+  "_note": "Config for build/site.mjs: the SEO layer, per-verse pages, the Learn hub and the drip queue. Hand-written pages get their <head> SEO block from `pages`; everything under `text` feeds the JSON-LD and the verse pages.",
+
+  "origin": "https://37practices.space",
+  "siteName": "37 Practices of a Bodhisattva",
+  "publisherName": "37 Practices Sangha Initiative",
+  "language": "en",
+  "ogImage": "/assets/og.png",
+  "analytics": { "vercel": false },
+  "crawlers": {
+    "_note": "AI search bots are always allowed. Training bots (GPTBot, ClaudeBot, Google-Extended...) are Lena's call: 'allow' keeps today's behaviour, 'block' opts out.",
+    "trainingBots": "allow"
+  },
+  "newsletter": {
+    "_note": "No mailing list exists yet. When one does, put its form POST url in `action` and every verse and article page grows a signup box.",
+    "action": null,
+    "emailField": "email",
+    "heading": "Get the English edition news",
+    "body": "One email when Olga's book is out in English, and one when a new Q&A with her is scheduled."
+  },
+
+  "defaultAuthor": {
+    "_note": "Byline on Learn articles. Lena's call: full byline, first name only, or a sangha byline.",
+    "name": "Lena Rose Williams",
+    "url": null
+  },
+
+  "text": {
+    "title": "The Thirty-Seven Practices of Bodhisattvas",
+    "alternateNames": [
+      "The 37 Practices of a Bodhisattva",
+      "The Thirty-Seven Practices of All the Buddhas' Heirs",
+      "Gyalse Laklen Sodunma",
+      "rgyal sras lag len so bdun ma"
+    ],
+    "sameAs": [
+      "https://www.wikidata.org/wiki/Q25668986",
+      "https://www.lotsawahouse.org/tibetan-masters/gyalse-thogme-zangpo/37-practices-all-bodhisattvas"
+    ],
+    "author": "Gyalse Tokme Zangpo",
+    "authorAlternateNames": ["Gyalsé Tokmé Zangpo", "Gyelse Tokme Zangpo", "Gyalse Thogme Zangpo", "Thogme Zangpo", "Togme Zangpo", "Ngulchu Thogme"],
+    "authorSameAs": ["https://www.wikidata.org/wiki/Q16346532"],
+    "authorDates": "1295–1369",
+    "composed": "Jewel Cave (Rinchen Puk) at Ngulchu, Tibet"
+  },
+
+  "book": {
+    "name": "37 Buddhist Practices: How to Survive Turbulent Times",
+    "alternateName": "37 буддійських штук. Як пережити бентежні часи",
+    "author": "Olga Kornyushyna",
+    "inLanguage": "uk",
+    "note": "Ukrainian commentary; English edition in translation.",
+    "_unverified": "From a Yakaboo listing, per keyword research 2026-09-26. Confirm with Olga before emitting: datePublished 2021, ISBN 978-617-797-319-4 (an expanded edition also exists), and her one-line bio.",
+    "unverified": { "datePublished": "2021", "isbn": "978-617-797-319-4" }
+  },
+
+  "pages": {
+    "index.html": {
+      "path": "/",
+      "title": "37 Practices of a Bodhisattva: Sangha Study Groups",
+      "description": "A free study-group toolkit, verse-by-verse commentary and a monthly Q&A with Olga Kornyushyna for The 37 Practices of a Bodhisattva by Gyalse Tokme Zangpo.",
+      "jsonld": ["website", "organization", "text", "book"]
+    },
+    "toolkit.html": {
+      "path": "/toolkit",
+      "title": "Facilitator Toolkit: Run a 37 Practices Study Group",
+      "description": "A free ten-week plan for leading a study group on The 37 Practices of a Bodhisattva: session scripts, discussion questions, closing practices and group registration.",
+      "jsonld": ["course"]
+    },
+    "study-the-verses.html": {
+      "path": "/study-the-verses",
+      "title": "Study the Verses: 37 Practices of a Bodhisattva",
+      "description": "Every verse of The 37 Practices of a Bodhisattva side by side in three translations, with commentary from Garchen Rinpoche, the Dalai Lama and five other teachers.",
+      "jsonld": ["text"]
+    },
+    "flyer.html": {
+      "path": "/flyer",
+      "title": "37 Practices: Sangha Project Flyer",
+      "description": "A printable flyer for starting a 37 Practices of a Bodhisattva study group in your sangha.",
+      "noindex": true
+    }
+  },
+
+  "_verseTitles": "Optional per-verse overrides for the page <title> and H1 when the compendium topic is not what people search for. Keys are verse numbers.",
+  "verseTitles": {
+    "1": "Precious Human Life: Study, Reflect, Meditate",
+    "4": "Impermanence: Letting Go of This Life's Concerns",
+    "7": "Taking Refuge in the Three Jewels",
+    "8": "Karma and the Lower Realms",
+    "10": "Our Mothers' Kindness: Arousing Bodhicitta",
+    "11": "Exchanging Self and Others (Tonglen)",
+    "20": "The Real Enemy Is Your Own Anger",
+    "22": "Appearances Are Mind; Mind Is Beyond Fabrication",
+    "27": "The Perfection of Patience"
+  },
+
+  "clusters": {
+    "garchen-sequence": "Garchen Rinpoche's sequence of meditation",
+    "verse-guides": "Verse guides",
+    "hard-times": "Practice in hard times",
+    "bodhicitta": "Bodhicitta and mind training",
+    "foundations": "Foundations",
+    "study-groups": "Study groups"
+  }
+}

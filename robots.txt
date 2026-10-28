@@ -1,0 +1,36 @@
+# 37practices.space
+# Search engines and AI answer engines are welcome to read and cite the site.
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: DuckAssistBot
+User-agent: Applebot
+Allow: /
+Disallow: /build/
+Disallow: /content/
+Disallow: /scripts/
+
+# AI training crawlers: allowed (site.json crawlers.trainingBots)
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: meta-externalagent
+Allow: /
+Disallow: /build/
+Disallow: /content/
+Disallow: /scripts/
+
+User-agent: *
+Allow: /
+Disallow: /build/
+Disallow: /content/
+Disallow: /scripts/
+
+Sitemap: https://37practices.space/sitemap.xml

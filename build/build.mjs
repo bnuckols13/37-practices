@@ -177,7 +177,7 @@ function parseFilled() {
       for (const b of splitLabeled(commRaw)) {
         const label = b.label;
         if (/^Across the commentaries$/i.test(label)) {
-          synthesis = inline((b.body || '').trim());
+          synthesis = inline((b.body || '').trim().replace(/\n*-{3,}\s*$/, '').trim());
           continue;
         }
         const meta = SOURCES.commentators[label];
@@ -336,6 +336,9 @@ function render(verses) {
 
   const dest = path.join(ROOT, 'study-the-verses.html');
   fs.writeFileSync(dest, tpl, 'utf8');
+
+  // site.mjs builds the per-verse pages, sitemap and llms.txt from the same records.
+  fs.writeFileSync(path.join(HERE, 'verses.json'), JSON.stringify({ built, ...payload }, null, 1), 'utf8');
   return { dest, filledCount, textCount, total: verses.length };
 }
 

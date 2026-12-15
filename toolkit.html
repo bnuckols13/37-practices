@@ -310,11 +310,9 @@ footer .sub { font-family: 'Lato', sans-serif; font-size: 11px; letter-spacing: 
   <p>Download the English root text from the Garchen Buddhist Institute at <a class="inline" href="https://garchen.net">garchen.net</a> (library booklets). Several translations exist; the Ari-ma / Garchen Institute version is widely used. Garchen Rinpoche's own commentary is at <a class="inline" href="https://37practices.info">37practices.info</a>.</p>
   <h4 id="register">Register your group</h4>
   <p>Tell us your group's name, where or how you're meeting, and roughly how many people are joining. That's all. You'll be kept in the loop and told when the Zoom events with Olga are scheduled. (Prefer email? Write Lena at <a class="inline" href="mailto:brianjnuckols@gmail.com"><strong>brianjnuckols@gmail.com</strong></a>.)</p>
-  <form class="qform" id="registerForm" action="https://formsubmit.co/ajax/brianjnuckols@gmail.com" method="POST">
-    <input type="hidden" name="_subject" value="37 Practices — new group registration">
-    <input type="hidden" name="_captcha" value="false">
-    <input type="hidden" name="_template" value="table">
-    <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none">
+  <form class="qform" id="registerForm" action="https://formspree.io/f/mqpbbobj" method="POST">
+    <input type="hidden" name="subject" value="37 Practices — new group registration">
+    <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none">
     <div class="row">
       <div>
         <label for="r-group">Group name <span class="req">*</span></label>
@@ -603,11 +601,9 @@ May they be calm and balanced in their attitude toward everyone and everything.<
   <h2 class="section-title">Submit a question for the monthly Q&amp;A</h2>
   <div class="rule"></div>
   <p>Olga's monthly Q&amp;A reads questions submitted in advance, the same format the Garchen Institute uses for its own teachings. If a verse opened something in your group, or a difficulty in practice keeps returning, send it here. Questions are gathered, grouped by theme, and read aloud by the MC at the next session. You don't need to leave your name.</p>
-  <form class="qform" id="questionForm" action="https://formsubmit.co/ajax/brianjnuckols@gmail.com" method="POST">
-    <input type="hidden" name="_subject" value="37 Practices — new Q&amp;A question">
-    <input type="hidden" name="_captcha" value="false">
-    <input type="hidden" name="_template" value="table">
-    <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none">
+  <form class="qform" id="questionForm" action="https://formspree.io/f/myejjajq" method="POST">
+    <input type="hidden" name="subject" value="37 Practices — new Q&amp;A question">
+    <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none">
     <div class="row">
       <div>
         <label for="q-name">Your name <span class="opt">(optional)</span></label>
@@ -738,12 +734,13 @@ In the dharma,
   fromHash();
   window.addEventListener('hashchange', fromHash);
 
-  // AJAX forms (Formsubmit) — shared handler for the Q&A and group-registration forms.
+  // AJAX forms (Formspree): shared handler for the Q&A and group-registration forms.
   // onSent runs before the form resets, so it can read field values for analytics.
-  // Formsubmit can take a minute or more to answer (113 s on 2026-12-15), so the
-  // reader is told the send is still running after SLOW_MS and is offered the email
-  // address after STALLED_MS. The request is never cancelled: a slow answer may
-  // still be a delivered message.
+  // A mail service can take a minute or more to answer (Formsubmit, which these forms
+  // used until December 2026, took 113 s on 2026-12-15), so the reader is told the
+  // send is still running after SLOW_MS and is offered the email address after
+  // STALLED_MS. The request is never cancelled: a slow answer may still be a
+  // delivered message.
   var SLOW_MS = 10000, STALLED_MS = 60000;
   var MAIL = '<a href="mailto:brianjnuckols@gmail.com">brianjnuckols@gmail.com</a>';
   function initAjaxForm(formId, msgId, successHTML, onSent){

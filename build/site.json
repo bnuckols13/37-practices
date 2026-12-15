@@ -6,7 +6,17 @@
   "publisherName": "37 Practices Sangha Initiative",
   "language": "en",
   "ogImage": "/assets/og.png",
-  "analytics": { "vercel": false },
+  "analytics": {
+    "_note": "`script` is the Google Tag Manager bootstrap (assets/analytics.js, set up in analytics/README.md). site.mjs writes it first in the <head> of every page and fails the build if a page lacks it. Set it to null to switch analytics off site-wide.",
+    "script": "/assets/analytics.js",
+    "vercel": false
+  },
+  "themeColor": "#4A0F0F",
+  "icons": [
+    { "rel": "icon", "href": "/assets/favicon.svg", "type": "image/svg+xml" },
+    { "rel": "icon", "href": "/assets/favicon-32.png", "sizes": "32x32", "type": "image/png" },
+    { "rel": "apple-touch-icon", "href": "/assets/apple-touch-icon.png" }
+  ],
   "crawlers": {
     "_note": "AI search bots are always allowed. Training bots (GPTBot, ClaudeBot, Google-Extended...) are Lena's call: 'allow' keeps today's behaviour, 'block' opts out.",
     "trainingBots": "allow"
@@ -77,6 +87,12 @@
       "path": "/flyer",
       "title": "37 Practices: Sangha Project Flyer",
       "description": "A printable flyer for starting a 37 Practices of a Bodhisattva study group in your sangha.",
+      "noindex": true
+    },
+    "privacy.html": {
+      "path": "/privacy",
+      "title": "Privacy: 37 Practices of a Bodhisattva",
+      "description": "What 37practices.space collects, why, and how to change your choice.",
       "noindex": true
     }
   },

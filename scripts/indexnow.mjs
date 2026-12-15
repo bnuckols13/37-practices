@@ -12,6 +12,14 @@
  *   node scripts/indexnow.mjs --dry-run        list what would be sent, send nothing
  *   node scripts/indexnow.mjs --all            submit every URL in the sitemap
  *   node scripts/indexnow.mjs <url> [<url>...] submit these URLs only
+ *   node scripts/indexnow.mjs verses/12.html   repo file paths work too; pages outside the
+ *                                              sitemap (404, privacy, flyer) are skipped
+ *   node scripts/indexnow.mjs --wait ...       first wait, up to ten minutes, until the live
+ *                                              site serves these pages as they are in the repo
+ *   node scripts/indexnow.mjs --no-state ...   leave scripts/indexnow-state.json alone
+ *
+ * .github/workflows/search-engines.yml runs this with --wait --no-state on every push to
+ * main, for the pages that push changed.
  *
  * "Changed" means the page's <main> (or <body>, for the hand-written pages)
  * hashes differently than at the last successful submission, recorded per URL in
@@ -34,7 +42,19 @@ const STATE_FILE = join(ROOT, 'scripts', 'indexnow-state.json');
 const args = process.argv.slice(2);
 const dryRun = args.includes('--dry-run');
 const all = args.includes('--all');
+const wait = args.includes('--wait');
+const noState = args.includes('--no-state');
 const explicit = args.filter((a) => !a.startsWith('--'));
+const WAIT_MS = Number(process.env.INDEXNOW_WAIT_MS) || 10 * 60 * 1000;
+const POLL_MS = 20 * 1000;
+const isUrl = (a) => /^https?:/i.test(a);
+
+// "verses/12.html" -> https://37practices.space/verses/12, "index.html" -> the home page.
+function urlFor(arg) {
+  if (isUrl(arg)) return arg;
+  const p = arg.replace(/\\/g, '/').replace(/^\.?\/+/, '').replace(/\.html$/, '').replace(/(^|\/)index$/, '');
+  return `https://${HOST}/${p}`;
+}
 
 function sitemapUrls() {
   const f = join(ROOT, 'sitemap.xml');
@@ -75,6 +95,28 @@ async function assertLive(newUrls) {
   if (missing.length) throw new Error(`Not live yet (deploy first, or wait for it to finish):\n  ${missing.join('\n  ')}`);
 }
 
+// The live copy of each page (up to five) must match the repo before anything is submitted.
+const sameText = (a, b) => a.replace(/\r/g, '') === b.replace(/\r/g, '');
+async function waitForDeploy(urlList) {
+  const sample = urlList.map((u) => [u, fileFor(u)]).filter(([, f]) => f).slice(0, 5);
+  if (!sample.length) return;
+  const deadline = Date.now() + WAIT_MS;
+  for (;;) {
+    const stale = [];
+    for (const [u, f] of sample) {
+      const res = await fetch(u, { cache: 'no-store', headers: { 'Cache-Control': 'no-cache' } }).catch(() => null);
+      const body = res?.ok ? await res.text() : '';
+      if (!sameText(body, readFileSync(f, 'utf8'))) stale.push(u);
+    }
+    if (!stale.length) { console.log('The deploy is live.'); return; }
+    if (Date.now() >= deadline) {
+      throw new Error(`The live site still differs from the repo after ${Math.round(WAIT_MS / 60000)} minute(s):\n  ${stale.join('\n  ')}`);
+    }
+    console.log(`Waiting for the deploy: ${stale.length} page(s) not live yet.`);
+    await new Promise((r) => setTimeout(r, POLL_MS));
+  }
+}
+
 async function submit(urlList) {
   const res = await fetch(ENDPOINT, {
     method: 'POST',
@@ -95,24 +137,29 @@ async function main() {
   let changed;
   let removed = [];
   if (explicit.length) {
-    const foreign = explicit.filter((u) => new URL(u).host !== HOST);
+    const foreign = explicit.filter(isUrl).filter((u) => new URL(u).host !== HOST);
     if (foreign.length) throw new Error(`Not on ${HOST}: ${foreign.join(', ')}`);
-    changed = explicit;
+    // A URL is sent as given; a file path only if its page is in the sitemap.
+    const skipped = explicit.filter((a) => !isUrl(a) && !current.has(urlFor(a)));
+    if (skipped.length) console.log(`Skipped, not in the sitemap: ${skipped.join(', ')}`);
+    changed = [...new Set(explicit.filter((a) => !skipped.includes(a)).map(urlFor))];
   } else {
     changed = [...current].filter(([u, h]) => all || state[u] !== h).map(([u]) => u);
     removed = Object.keys(state).filter((u) => !current.has(u));
   }
   const urls = [...changed, ...removed];
-  if (!urls.length) { console.log('Nothing changed since the last submission.'); return; }
+  if (!urls.length) { console.log(explicit.length ? 'Nothing to submit.' : 'Nothing changed since the last submission.'); return; }
 
   const fresh = changed.filter((u) => !(u in state));
   console.log(`${changed.length} changed (${fresh.length} new), ${removed.length} removed:`);
   for (const u of changed) console.log(`  ${u in state ? '~' : '+'} ${u}`);
   for (const u of removed) console.log(`  - ${u}`);
+  if (wait) await waitForDeploy(changed);
   if (dryRun) { console.log('\n--dry-run: nothing sent.'); return; }
 
   await assertLive(fresh);
   await submit(urls);
+  if (noState) return;
   for (const u of changed) if (current.has(u)) state[u] = current.get(u);
   for (const u of removed) delete state[u];
   saveState(state);

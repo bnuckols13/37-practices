@@ -9,8 +9,11 @@
  *   verses/index.html + verses/<n>.html   one page per verse (homage, 1-37, colophon)
  *   learn/index.html + learn/<slug>.html  published articles only
  *   sitemap.xml, robots.txt, llms.txt, feed.xml
- *   the <head> SEO block (description, canonical, Open Graph, JSON-LD) into the
- *   hand-written pages, between <!-- seo:begin --> and <!-- seo:end -->
+ *   the <head> block (analytics tag, description, canonical, Open Graph, icons,
+ *   JSON-LD) into the hand-written pages, between <!-- seo:begin --> and <!-- seo:end -->
+ *
+ * Every page, generated or hand-written, gets the analytics tag from here
+ * (site.json `analytics.script`), and the build fails if a page ends up without it.
  *
  *   node build/site.mjs --preview   also renders queued/review/draft articles
  *                                   into .preview/ (gitignored; build/serve.mjs shows it)
@@ -331,6 +334,8 @@ const ldScript = nodes => nodes.length
 function seoHead({ title, description, pathName, type = 'website', ld = [], noindex = false, published, modified }) {
   const canonical = url(pathName);
   const tags = [
+    // First and synchronous: assets/analytics.js sets the consent defaults before Google's tag loads.
+    SITE.analytics?.script && `<script src="${SITE.analytics.script}"></script>`,
     description && `<meta name="description" content="${esc(description)}">`,
     `<link rel="canonical" href="${canonical}">`,
     noindex && `<meta name="robots" content="noindex, follow">`,
@@ -344,6 +349,9 @@ function seoHead({ title, description, pathName, type = 'website', ld = [], noin
     published && `<meta property="article:published_time" content="${published}">`,
     modified && `<meta property="article:modified_time" content="${modified}">`,
     `<link rel="alternate" type="application/rss+xml" title="${esc(SITE.siteName)}" href="/feed.xml">`,
+    SITE.themeColor && `<meta name="theme-color" content="${SITE.themeColor}">`,
+    ...(SITE.icons || []).map(i =>
+      `<link rel="${i.rel}" href="${i.href}"${i.sizes ? ` sizes="${i.sizes}"` : ''}${i.type ? ` type="${i.type}"` : ''}>`),
     SITE.analytics?.vercel && `<script defer src="/_vercel/insights/script.js"></script>`,
     ldScript(ld)
   ];
@@ -354,7 +362,8 @@ function seoHead({ title, description, pathName, type = 'website', ld = [], noin
 
 const FONTS = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&family=Lato:wght@300;400;700&display=swap';
 
-function page({ title, head, body, active }) {
+// pageType and verse become <html data-page-type data-verse>, which analytics.js sends with every event.
+function page({ title, head, body, active, pageType = 'other', verse }) {
   const nav = [
     ['/learn', 'Learn'],
     ['/verses', 'The Verses'],
@@ -363,7 +372,7 @@ function page({ title, head, body, active }) {
     ['/#book', 'The Book']
   ].map(([h, t]) => `<a href="${h}"${active === h ? ' aria-current="page"' : ''}>${t}</a>`).join('');
   return `<!DOCTYPE html>
-<html lang="${SITE.language}">
+<html lang="${SITE.language}" data-page-type="${pageType}"${verse ? ` data-verse="${esc(verse)}"` : ''}>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -385,7 +394,8 @@ ${body}
   <p class="foot-ded">"May the benefit of this project surpass all our expectations and make many, many people happy."</p>
   <nav class="foot-links" aria-label="Footer">
     <a href="/">Home</a><a href="/verses">All 37 verses</a><a href="/learn">Learn</a>
-    <a href="/toolkit">Facilitator guide</a><a href="/toolkit#register">Register a group</a><a href="/feed.xml">RSS</a>
+    <a href="/toolkit">Facilitator guide</a><a href="/toolkit#register">Register a group</a><a href="/feed.xml">RSS</a>${SITE.analytics?.script ? `
+    <a href="/privacy">Privacy</a><a href="#" data-consent-open>Cookie choices</a>` : ''}
   </nav>
   <p class="foot-sub">Dedicated with gratitude to Garchen Rinpoche</p>
 </footer>
@@ -400,7 +410,7 @@ function crumbs(trail) {
   ).join('<span class="sep">›</span>')}</nav>`;
 }
 
-function cta() {
+function cta(pageType) {
   const nl = SITE.newsletter?.action ? `
   <form class="signup" action="${esc(SITE.newsletter.action)}" method="post">
     <p class="cta-h">${esc(SITE.newsletter.heading)}</p>
@@ -412,7 +422,7 @@ function cta() {
   return `<aside class="cta">
   <p class="cta-h">Study this with others</p>
   <p>Four to eight people and this text are enough to begin. The free facilitator guide has a ten-week plan, a script for each session, and an invitation you can send to your sangha.</p>
-  <p class="cta-row"><a class="btn" href="/toolkit">Open the facilitator guide</a><a class="btn ghost" href="/toolkit#register">Register your group</a></p>
+  <p class="cta-row"><a class="btn" href="/toolkit" data-cta="${pageType}_invite_band">Open the facilitator guide</a><a class="btn ghost" href="/toolkit#register" data-cta="${pageType}_register">Register your group</a></p>
 </aside>${nl}`;
 }
 
@@ -491,15 +501,15 @@ ${root}
 ${synth}
 ${comm}
 ${rel}
-<p class="browse"><a href="/study-the-verses#${isNum(v) ? 'v' + v.n : v.n}">Compare all translations and commentaries side by side</a></p>
+<p class="browse"><a href="/study-the-verses#${isNum(v) ? 'v' + v.n : v.n}" data-cta="verse_open_browser">Compare all translations and commentaries side by side</a></p>
 ${pager}
-${cta()}
+${cta('verse')}
 </main>`;
 
   return page({
     title: docTitle,
     head: seoHead({ title, description, pathName: versePath(v), ld }),
-    body, active: '/verses'
+    body, active: '/verses', pageType: 'verse', verse: String(v.n)
   });
 }
 
@@ -531,9 +541,9 @@ ${crumbs(trail)}
 <p class="lede"><cite>${esc(SITE.text.title)}</cite> is a Tibetan poem of thirty-seven short verses, composed by ${esc(SITE.text.author)} in the fourteenth century at the ${esc(SITE.text.composed)}. Each verse names one practice and ends with the refrain "this is the practice of a bodhisattva." The text moves from the value of a human life, through refuge and the three capacities, to exchanging self and others, working with adversity, the six perfections, and daily conduct.</p>
 <p>Each page below gives the verse in three English translations and a summary of what seven teachers, from Garchen Rinpoche to the Dalai Lama, say about it.</p>
 ${blocks}
-${cta()}
+${cta('verse_index')}
 </main>`;
-  return page({ title: fit(`${title} | Translations and Commentary`, title), head: seoHead({ title, description, pathName, ld }), body, active: '/verses' });
+  return page({ title: fit(`${title} | Translations and Commentary`, title), head: seoHead({ title, description, pathName, ld }), body, active: '/verses', pageType: 'verse_index' });
 }
 
 function renderArticle(a) {
@@ -597,13 +607,13 @@ ${html}
 ${faq}
 ${vlist}
 ${sources}
-${cta()}
+${cta('article')}
 </main>`;
 
   return page({
     title: a.seoTitle || fit(`${a.title} | 37 Practices of a Bodhisattva`, `${a.title} | 37 Practices`, a.title),
     head: seoHead({ title: a.title, description: a.description, pathName, type: 'article', ld, published: date, modified: updated || date }),
-    body, active: '/learn'
+    body, active: '/learn', pageType: 'article'
   });
 }
 
@@ -636,9 +646,9 @@ ${crumbs(trail)}
 <h1>Learn</h1>
 <p class="lede">Articles on reading and practising <cite>${esc(SITE.text.title)}</cite>: what the verses mean, how Garchen Rinpoche teaches them, and how to study them with a group.</p>
 ${list}
-${cta()}
+${cta('learn_index')}
 </main>`;
-  return page({ title: `${title}`, head: seoHead({ title, description, pathName, ld, noindex: !articles.length }), body, active: '/learn' });
+  return page({ title: `${title}`, head: seoHead({ title, description, pathName, ld, noindex: !articles.length }), body, active: '/learn', pageType: 'learn_index' });
 }
 
 /* ------------------------------------------------- hand-written pages */
@@ -651,6 +661,8 @@ function injectHead(file, cfg) {
   if (cfg.title) html = html.replace(/<title>[^<]*<\/title>/, `<title>${esc(cfg.title)}</title>`);
   html = html.replace(/\n?<!-- seo:begin -->[\s\S]*?<!-- seo:end -->/, '');
   html = html.replace(/\n?<meta name="description"[^>]*>/gi, '').replace(/\n?<link rel="canonical"[^>]*>/gi, '');
+  // The block below carries the analytics tag; a copy left in the page would count every visit twice.
+  html = html.replace(/\n?<script src="\/?assets\/analytics\.js"><\/script>/gi, '');
   const ld = (cfg.jsonld || []).map(k => LD[k]?.()).filter(Boolean);
   if (cfg.path !== '/') ld.push(breadcrumbs([{ name: 'Home', path: '/' }, { name: stripTags(title).split(/ [—|:] /)[0], path: cfg.path }]));
   const block = `\n<!-- seo:begin -->\n${seoHead({ title: stripTags(title), description: cfg.description, pathName: cfg.path, ld, noindex: cfg.noindex })}\n<!-- seo:end -->`;
@@ -804,6 +816,24 @@ write('sitemap.xml', sitemap(entries));
 write('robots.txt', robots());
 write('llms.txt', llms(live));
 write('feed.xml', feed(live));
+
+// The build that went live on 2026-10-28 carried no analytics tag on any page. Refuse to finish that way again.
+if (!PREVIEW && SITE.analytics?.script) {
+  const tag = `<script src="${SITE.analytics.script}"></script>`;
+  const htmlIn = dir => fs.existsSync(path.join(ROOT, dir))
+    ? fs.readdirSync(path.join(ROOT, dir)).filter(f => f.endsWith('.html')).map(f => path.posix.join(dir, f)) : [];
+  const pagesOnDisk = [...htmlIn('.'), ...htmlIn('verses'), ...htmlIn('learn')];
+  const tagCount = f => fs.readFileSync(path.join(ROOT, f), 'utf8').split(tag).length - 1;
+  const untagged = pagesOnDisk.filter(f => tagCount(f) === 0);
+  const doubled = pagesOnDisk.filter(f => tagCount(f) > 1);
+  if (untagged.length || doubled.length) {
+    console.error('\nSITE BUILD FAILED: analytics tag');
+    untagged.forEach(f => console.error(`  x ${f} has no ${tag}`));
+    doubled.forEach(f => console.error(`  x ${f} has the tag more than once`));
+    process.exit(1);
+  }
+  console.log(`  analytics tag on all ${pagesOnDisk.length} pages`);
+}
 
 const count = s => all.filter(a => a.status === s).length;
 console.log(`  ${VERSES.length} verse pages + verse index`);

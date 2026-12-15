@@ -1,0 +1,70 @@
+# After every push to main: waits for Vercel to deploy, then tells IndexNow (Bing, and
+# the engines that share it) which pages changed. Bing's index also feeds ChatGPT search
+# and Copilot. Google needs no ping: it re-reads sitemap.xml on its own.
+#
+# sitemap.xml is written by build/site.mjs and committed with the pages, so this
+# workflow only reads the repo. It never commits.
+name: Update search engines
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:        # "Run workflow" button: pings every page in the sitemap
+
+permissions:
+  contents: read
+
+concurrency:
+  group: search-engines
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Find the pages that changed
+        id: changed
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT" != "push" ] || [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ] \
+             || ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            echo "mode=all" >> "$GITHUB_OUTPUT"
+            echo "Pinging every page in the sitemap."
+          else
+            files=$(git diff --name-only --diff-filter=AMR "$BEFORE" "$AFTER" -- '*.html' | tr '\n' ' ')
+            if [ -z "$files" ]; then
+              echo "mode=none" >> "$GITHUB_OUTPUT"
+              echo "No pages changed."
+            else
+              echo "mode=some" >> "$GITHUB_OUTPUT"
+              echo "files=$files" >> "$GITHUB_OUTPUT"
+              echo "Changed pages: $files"
+            fi
+          fi
+
+      # scripts/indexnow.mjs skips pages that are not in the sitemap (404, privacy, flyer,
+      # build/template.html). --no-state: scripts/indexnow-state.json is only written by
+      # runs on Lena's machine, which commit it.
+      - name: Ping IndexNow once the deploy is live
+        if: steps.changed.outputs.mode != 'none'
+        env:
+          MODE: ${{ steps.changed.outputs.mode }}
+          FILES: ${{ steps.changed.outputs.files }}
+        run: |
+          if [ "$MODE" = "all" ]; then
+            node scripts/indexnow.mjs --all --wait --no-state
+          else
+            node scripts/indexnow.mjs --wait --no-state $FILES
+          fi

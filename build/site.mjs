@@ -75,9 +75,10 @@ function write(rel, content) {
   return rel;
 }
 
-function gitDate(rel) {
+function gitDate(rel, except) {
   try {
-    const d = execSync(`git log -1 --format=%cs -- "${rel}"`, { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] })
+    const paths = `"${rel}"${except ? ` ":(exclude)${except}"` : ''}`;
+    const d = execSync(`git log -1 --format=%cs -- ${paths}`, { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] })
       .toString().trim();
     if (d) return d;
   } catch { /* not a git checkout */ }
@@ -89,7 +90,9 @@ function gitDate(rel) {
 
 const VERSES = DATA.verses;
 // lastmod from git history (playbook §3.6): the verse pages change when the compendium does.
-const VERSES_DATE = [gitDate('content'), gitDate('build/sources.json'), gitDate('build/site.mjs')].sort().pop();
+// Learn articles live under content/ too and do not count. When a change to this script or to
+// site.json alters what the verse pages say, set versesRevised in site.json to that day.
+const VERSES_DATE = [gitDate('content', 'content/articles'), gitDate('build/sources.json'), SITE.versesRevised].sort().pop();
 const isNum = v => typeof v.n === 'number';
 const verseSlug = v => String(v.n);
 const versePath = v => `/verses/${verseSlug(v)}`;

@@ -210,6 +210,9 @@ function markdown(src, ctx) {
   const flush = () => {
     if (!para.length) return;
     const text = para.map(l => l.replace(/\\$/, '\u0001')).join(' ');
+    // A paragraph that is only "→ [text](url)" becomes a button.
+    const btn = text.match(/^→\s*(\[[^\]]+\]\([^)\s]+\))$/);
+    if (btn) { out.push(`<p class="jump">${inline(btn[1], ctx)}</p>`); para.length = 0; return; }
     out.push(`<p>${inline(text, ctx).replace(/\u0001 ?/g, '<br>')}</p>`);
     para.length = 0;
   };

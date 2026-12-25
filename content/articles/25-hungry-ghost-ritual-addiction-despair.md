@@ -56,7 +56,11 @@ Recite the prayer and try to feel his presence.
 
 ### :bowl: 2. Invite the hungry ghosts
 
-Sing or read "Calling Out to Hungry Hearts," the invitation from the Gate of Sweet Nectar, a liturgy for feeding hungry spirits chanted in Bernie Glassman's Zen Peacemaker community. Glassman asked Krishna Das to set it to music, and the words are on [Krishna Das's page about the Gate of Sweet Nectar](https://krishnadas.com/blog/gate-of-sweet-nectar/). The caller invites every hungry spirit to gather and share a meal, offers them the mind of awakening, and takes their joy and their sorrow as their own.
+Sing or read "Calling Out to Hungry Hearts," the invitation from the Gate of Sweet Nectar, a liturgy for feeding hungry spirits chanted in Bernie Glassman's Zen Peacemaker community. Glassman asked Krishna Das to set it to music.
+
+> The caller invites every hungry spirit to gather and share a meal, offers them the mind of awakening, and takes their joy and their sorrow as their own.
+>
+> → [Read the verse on Krishna Das's page](https://krishnadas.com/blog/gate-of-sweet-nectar/)
 
 * * *
 

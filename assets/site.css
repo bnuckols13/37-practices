@@ -111,6 +111,19 @@ p { margin: 0 0 16px; }
 .prose ul, .prose ol, .related ul, .sources ol { padding-left: 24px; }
 .prose li { margin-bottom: 6px; }
 .faq h3 { font-size: 21px; }
+
+/* ritual pages: lotus ornaments, step icons, prayers set as panels */
+.orn { display: flex; align-items: center; justify-content: center; gap: 16px; margin: 34px 0; }
+.orn span { height: 1px; width: min(120px, 22%); background: var(--rule); }
+.orn .lotus { width: 34px; height: 31px; flex: none; }
+.ico { width: 26px; height: 26px; flex: none; color: var(--saffron); }
+.ritual .prose h3 { display: flex; align-items: center; gap: 12px; font-size: 24px; color: var(--maroon); margin-top: 8px; }
+.ritual .prose blockquote {
+  background: var(--cream-dark); border-left: 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+  padding: 22px 28px 12px; font-size: 21px; line-height: 1.75; color: var(--ink);
+}
+.ritual .prose blockquote::after { content: "\2767"; display: block; text-align: center; font-style: normal; color: var(--saffron); font-size: 20px; margin-top: 4px; }
+@media (max-width: 600px) { .ritual .prose blockquote { padding: 18px 18px 10px; font-size: 19px; } }
 .sources { font-size: 17px; }
 
 /* call to action */

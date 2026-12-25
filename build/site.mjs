@@ -186,12 +186,33 @@ function inline(s, ctx) {
     .replace(/\*([^*]+)\*/g, '<em>$1</em>');
 }
 
-// Block markdown: ## headings, paragraphs, > quotes, - and 1. lists.
+// The site's lotus mark (the favicon's three petals), used as an ornament on ritual pages.
+const LOTUS = '<svg class="lotus" viewBox="6 8 52 48" aria-hidden="true"><path d="M32 11c7.5 7.5 10 15.5 10 23 0 7.2-4 12.2-10 15-6-2.8-10-7.8-10-15 0-7.5 2.5-15.5 10-23z" fill="#E8A84A"/><path d="M26.5 48.5C18 48 11.5 43 9 34.5c7-1.5 12.5.5 16 4.5.5 3.7 1 6.7 1.5 9.5z" fill="#C8821A"/><path d="M37.5 48.5C46 48 52.5 43 55 34.5c-7-1.5-12.5.5-16 4.5-.5 3.7-1 6.7-1.5 9.5z" fill="#C8821A"/><rect x="13" y="52" width="38" height="3" rx="1.5" fill="#C8821A"/></svg>';
+const ORNAMENT = `<div class="orn" role="presentation"><span></span>${LOTUS}<span></span></div>`;
+// Line icons a heading can open with, written :name: (for example "### :bowl: 2. Invite...").
+const ico = d => `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ICONS = {
+  lotus: ico('<path d="M12 4c2.8 2.8 3.8 5.8 3.8 8.6 0 2.7-1.5 4.6-3.8 5.6-2.3-1-3.8-2.9-3.8-5.6C8.2 9.8 9.2 6.8 12 4z"/><path d="M9.9 18c-3.2-.2-5.6-2.1-6.6-5.3 2.6-.6 4.7.2 6 1.7"/><path d="M14.1 18c3.2-.2 5.6-2.1 6.6-5.3-2.6-.6-4.7.2-6 1.7"/><path d="M6 20.5h12"/>'),
+  bowl: ico('<path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M9 20.5h6"/><path d="M12 3.5c-1 1.5 1 2.5 0 4"/>'),
+  flame: ico('<path d="M12 3c3 4 5 6.5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2.5-5 .3 1.6 1 2.4 2 3 .3-2.8-.2-5.5.5-8z"/><path d="M8 21h8"/>'),
+  eye: ico('<path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="2.8"/>'),
+  heart: ico('<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>'),
+  gate: ico('<path d="M5 21V11a7 7 0 0 1 14 0v10"/><path d="M3 21h18"/><path d="M12 21v-5"/>'),
+  moon: ico('<path d="M19 14.5A8 8 0 1 1 9.5 5a6.5 6.5 0 0 0 9.5 9.5z"/>')
+};
+
+// Block markdown: ## headings, paragraphs, > quotes, - and 1. lists, and "* * *" for an ornament.
 function markdown(src, ctx) {
   const lines = src.replace(/\r\n/g, '\n').split('\n');
   const out = [];
   const para = [];
-  const flush = () => { if (para.length) { out.push(`<p>${inline(para.join(' '), ctx)}</p>`); para.length = 0; } };
+  // A line ending in a backslash breaks there (for prayers and verse set line by line).
+  const flush = () => {
+    if (!para.length) return;
+    const text = para.map(l => l.replace(/\\$/, '\u0001')).join(' ');
+    out.push(`<p>${inline(text, ctx).replace(/\u0001 ?/g, '<br>')}</p>`);
+    para.length = 0;
+  };
   let i = 0;
   while (i < lines.length) {
     const line = lines[i];
@@ -200,11 +221,15 @@ function markdown(src, ctx) {
     if ((m = line.match(/^(#{2,4})\s+(.+?)\s*$/))) {
       flush();
       const lvl = m[1].length;
-      const id = slugify(m[2]);
-      if (lvl === 2) ctx.toc.push({ id, text: stripTags(inline(m[2])) });
-      out.push(`<h${lvl} id="${id}">${inline(m[2], ctx)}</h${lvl}>`);
+      const im = m[2].match(/^:([a-z]+):\s*(.+)$/);
+      const icon = im && ICONS[im[1]] ? ICONS[im[1]] : '';
+      const text = icon ? im[2] : m[2];
+      const id = slugify(text);
+      if (lvl === 2) ctx.toc.push({ id, text: stripTags(inline(text)) });
+      out.push(`<h${lvl} id="${id}">${icon}${inline(text, ctx)}</h${lvl}>`);
       i++; continue;
     }
+    if (/^\* \* \*\s*$/.test(line)) { flush(); out.push(ORNAMENT); i++; continue; }
     if (/^>/.test(line)) {
       flush();
       const buf = [];
@@ -597,12 +622,13 @@ ${a.faq.map(f => `  <h3>${esc(f.q)}</h3>\n  <p>${inline(f.a, ctx)}</p>`).join('\
     LD.organization(), LD.text()
   ];
 
-  const body = `<main class="wrap article">
+  const ritual = a.layout === 'ritual';
+  const body = `<main class="wrap article${ritual ? ' ritual' : ''}">
 ${crumbs(trail)}
 ${a.cluster ? `<p class="kicker">${esc(SITE.clusters[a.cluster] || a.cluster)}</p>` : ''}
 <h1>${esc(a.title)}</h1>
 <p class="byline">By ${esc(author)} · <time datetime="${date}">${fmtDate(date)}</time>${updated ? ` · Updated <time datetime="${updated}">${fmtDate(updated)}</time>` : ''}</p>
-<div class="answer"><p class="answer-h">In brief</p><p>${inline(a.answer || '', ctx)}</p></div>
+${ritual ? ORNAMENT + '\n' : ''}<div class="answer"><p class="answer-h">In brief</p><p>${inline(a.answer || '', ctx)}</p></div>
 ${toc}
 <div class="prose">
 ${html}

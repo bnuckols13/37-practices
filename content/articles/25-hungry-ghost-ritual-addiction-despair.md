@@ -12,6 +12,8 @@ updated:
 cluster: hard-times
 stage: do
 layout: ritual
+jump: how-is-the-ritual-done-step-by-step
+jumpText: Go to the ritual
 verses: [18, 21, 37]
 keywords: [hungry ghost ritual, hungry ghost offering, feeding hungry ghosts, hungry ghosts buddhism, prayer for hungry ghosts, buddhist prayer for addiction, buddhist prayer for someone who died of an overdose]
 reddit:
@@ -24,7 +26,7 @@ faq:
   - q: Can a ritual like this treat opioid addiction?
     a: No. It is a prayer, and it does not replace medical care or treatment. In the United States, SAMHSA's National Helpline at 1-800-662-4357 gives free, confidential treatment referrals at any hour, and the 988 Suicide and Crisis Lifeline answers calls and texts to 988.
   - q: How do you feed hungry ghosts in Buddhism?
-    a: In this ritual the hungry ghosts are invited with a verse, offered a meal and the mind of awakening, addressed with love and wished onward to a new realm. The Gate of Sweet Nectar, the invitation used in step 2, belongs to a full liturgy for feeding hungry spirits.
+    a: In this ritual the hungry ghosts are invited with a verse, offered the awakened mind and compassionate heart of the person praying, along with rice, chocolate or another offering if they have brought one, addressed with love and wished onward to a new realm. The Gate of Sweet Nectar, the invitation used in step 2, belongs to a full liturgy for feeding hungry spirits.
   - q: Do I need an empowerment to do this ritual?
     a: No empowerment is needed for the ritual as written, which contains no deity practice. Guiding the consciousness of the dead through phowa is a different practice, received from a qualified teacher.
 ---
@@ -33,17 +35,9 @@ faq:
 
 I put this ritual together during White Tara practice. It is for people living with opioid addiction and despair, and for the dead who, as hungry ghosts, are still drawn to both. It is a sample, offered because it works for me, and it can be done alone or with a group at the end of a [study session](/toolkit).
 
-## What is a hungry ghost?
-
-In Buddhist teaching the hungry ghosts (Sanskrit *preta*) occupy one of the six realms of rebirth, and what marks them is hunger and thirst that nothing satisfies. Garchen Rinpoche's commentary on verse 8 names the cause of rebirth there as "being stingy," and his commentary on verse 21 adds the desires that remain in the mind at death.
-
-The ritual treats addiction and despair as the same thirst among the living. It calls the dead who are caught in that thirst, feeds them, speaks to them and sends them on with love. [[v18|Verse 18]] asks a person who is poor, disparaged, sick or tormented to "take upon yourself the misdeeds and pains of all beings."
-
-## Is this a traditional practice, and who can do it?
-
-It is one person's ritual, assembled from prayers of more than one tradition, which no lineage or institute has issued and which requires no empowerment. Because a prayer does not replace treatment, the numbers to call for help with addiction or thoughts of suicide are [below](#where-can-someone-get-help-with-addiction-or-despair-right-now).
-
 ## How is the ritual done, step by step?
+
+What you offer is your awakened mind and compassionate heart. It can also be very good to bring rice, chocolate or some other offering.
 
 ### :lotus: 1. Call on Guru Rinpoche with the Seven-Line Prayer
 
@@ -118,6 +112,18 @@ Then dedicate the merit:
 > But grow and flourish ever more and more.
 
 The last verse of the 37 Practices, [[v37|verse 37]], also closes on dedication, asking that the merit of every effort be dedicated "to dispel the suffering of limitless beings."
+
+* * *
+
+## What is a hungry ghost?
+
+In Buddhist teaching the hungry ghosts (Sanskrit *preta*) occupy one of the six realms of rebirth, and what marks them is hunger and thirst that nothing satisfies. Garchen Rinpoche's commentary on verse 8 names the cause of rebirth there as "being stingy," and his commentary on verse 21 adds the desires that remain in the mind at death.
+
+The ritual treats addiction and despair as the same thirst among the living. It calls the dead who are caught in that thirst, feeds them, speaks to them and sends them on with love. [[v18|Verse 18]] asks a person who is poor, disparaged, sick or tormented to "take upon yourself the misdeeds and pains of all beings."
+
+## Is this a traditional practice, and who can do it?
+
+It is one person's ritual, assembled from prayers of more than one tradition, which no lineage or institute has issued and which requires no empowerment. Because a prayer does not replace treatment, the numbers to call for help with addiction or thoughts of suicide are [below](#where-can-someone-get-help-with-addiction-or-despair-right-now).
 
 * * *
 

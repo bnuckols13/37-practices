@@ -629,7 +629,7 @@ ${a.cluster ? `<p class="kicker">${esc(SITE.clusters[a.cluster] || a.cluster)}</
 <h1>${esc(a.title)}</h1>
 <p class="byline">By ${esc(author)} · <time datetime="${date}">${fmtDate(date)}</time>${updated ? ` · Updated <time datetime="${updated}">${fmtDate(updated)}</time>` : ''}</p>
 ${ritual ? ORNAMENT + '\n' : ''}<div class="answer"><p class="answer-h">In brief</p><p>${inline(a.answer || '', ctx)}</p></div>
-${toc}
+${a.jump ? `<p class="jump"><a href="#${esc(String(a.jump))}">${esc(String(a.jumpText || 'Go to the practice'))} <span aria-hidden="true">↓</span></a></p>\n` : ''}${toc}
 <div class="prose">
 ${html}
 </div>

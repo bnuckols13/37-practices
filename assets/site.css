@@ -116,6 +116,9 @@ p { margin: 0 0 16px; }
 .orn { display: flex; align-items: center; justify-content: center; gap: 16px; margin: 34px 0; }
 .orn span { height: 1px; width: min(120px, 22%); background: var(--rule); }
 .orn .lotus { width: 34px; height: 31px; flex: none; }
+.jump { text-align: center; margin: 26px 0; }
+.jump a { display: inline-block; padding: 11px 22px; border: 1px solid var(--maroon); color: var(--maroon); text-decoration: none; font-family: 'Lato', sans-serif; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; }
+.jump a:hover, .jump a:focus { background: var(--maroon); color: var(--cream); }
 .ico { width: 26px; height: 26px; flex: none; color: var(--saffron); }
 .ritual .prose h3 { display: flex; align-items: center; gap: 12px; font-size: 24px; color: var(--maroon); margin-top: 8px; }
 .ritual .prose blockquote {

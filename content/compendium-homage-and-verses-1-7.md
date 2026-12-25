@@ -67,8 +67,6 @@
 
 **DKR (your notes):** *…*
 
-**Across the commentaries:** everyone reads the homage as the text in miniature — wisdom (no coming or going) and compassion (striving solely for beings) as one movement, transmitted through a guru. A strong opening theme for session 1: the text will never separate these two.
-
 ---
 
 ## VERSE 1 — Precious human life; study, reflect, meditate
@@ -107,8 +105,6 @@
 **KM:** "Right now, you have a good boat, fully equipped and available." Commentary in [Talk 1 (2006)](https://unfetteredmind.org/series-chapter/37-practices-1-2006-37p01/) and [Tricycle verse 1](https://tricycle.org/article/37-practices-of-the-bodhisattva-verse-1/) (video, subscriber).
 
 **DKR (your notes):** *…*
-
-**Across the commentaries:** the shared move is from *having* the boat to *using* it — and the tension worth discussing: GR says a working parent can fulfill "day and night"; TC/AB emphasize sustained formal training. What does "tirelessly" mean for laypeople in your group?
 
 ---
 
@@ -149,8 +145,6 @@
 
 **DKR (your notes):** *…*
 
-**Across the commentaries:** a live split worth surfacing in the group — literal vs. internal reading. HHDL/AB/TC lean toward the real usefulness of physical distance; GR/KTGR/KM insist the homeland is a state of mind (family system, reification, desire-hatred). Both agree on the diagnosis: home is where the poisons run on autopilot.
-
 ---
 
 ## VERSE 3 — Rely on solitude
@@ -189,8 +183,6 @@
 **KM:** "Rely on silence." Non-engagement lets reactivity subside on its own; inward listening and looking reveal inherent clarity — "when we listen and look in that clarity, we find a quiet confidence and our way becomes clear." [Tricycle verse 3](https://tricycle.org/article/37-practices-of-the-bodhisattva-verse-3/) · [Talk 2 (2006)](https://unfetteredmind.org/series-chapter/37-practices-2-2006-37p02/)
 
 **DKR (your notes):** *…*
-
-**Across the commentaries:** the mechanism is agreed — remove triggers, afflictions starve, virtue grows by itself, clarity breeds conviction. The group question is the dose: weekly-sitting-group members aren't hermits. KS's inner/outer solitude distinction and GR's "composure at work" give laypeople a workable version; AB's warning (seclusion guarantees nothing) keeps it honest.
 
 ---
 
@@ -231,8 +223,6 @@
 
 **DKR (your notes):** *…*
 
-**Across the commentaries:** every teacher rushes to prevent the misreading — this is not "abandon your family and give away your house" (GR, KTGR, KS are explicit). It's withdrawal of *investment*, calibrated by AB's 50/50. The guest/guesthouse image appears in all of them; it may be the single most quotable line of the preliminaries for your group.
-
 ---
 
 ## VERSE 5 — Give up bad friends
@@ -271,8 +261,6 @@
 **KM:** The gardener frame: "when you plant a garden, you take care to create an environment in which the plants you want to grow can grow." Early in practice, deliberately cultivate supportive conditions; apply the verse to your own reactive patterns rather than externalizing blame; build capacity before exposing yourself to difficulty. [Tricycle verse 5](https://tricycle.org/article/37-practices-of-the-bodhisattva-verse-5/) · [Talk 3 (2006)](https://unfetteredmind.org/series-chapter/37-practices-3-2006-37p03/)
 
 **DKR (your notes):** *…*
-
-**Across the commentaries:** striking consensus on tone — no aversion, no drama (GR: just stop agreeing; TC: courtesy without reliance; AB: no ill will even in separation). And a shared honesty: the "bad friends" are usually well-meaning people we love. KTGR/KM add the capacity question: protection first, transformation later.
 
 ---
 
@@ -313,8 +301,6 @@
 
 **DKR (your notes):** *…*
 
-**Across the commentaries:** the balance point differs by lineage temperament — GR and KS lead with devotion, AB and TC lead with discernment, KTGR/KM with the functional test (watch what actually happens to your faults). Good session material: how does verse 6 sit alongside verse 5? Same criterion, opposite sign — judge companionship by what it does to your mind.
-
 ---
 
 ## VERSE 7 — Take refuge in the Three Jewels
@@ -353,8 +339,6 @@
 **KM:** His rendering universalizes it: ordinary gods are "locked up in the prison of their own patterning" — refuge in anything still caught in patterns (people, systems, substances, ideologies) can't hold. [Tricycle verse 7](https://tricycle.org/article/37-practices-of-the-bodhisattva-verse-7/) · [Talk 3 (2006)](https://unfetteredmind.org/series-chapter/37-practices-3-2006-37p03/)
 
 **DKR (your notes):** *…*
-
-**Across the commentaries:** the logic of the verse is identical everywhere — you can't be saved by what's still trapped — but "worldly gods" gets three readings: literal deities (GR, KTGR), the boundary-marker of Buddhist identity (HHDL), and modern refuges-that-fail — wealth, people, patterns (AB, KM). For a mixed group, KM's reading opens the discussion; HHDL's sharpens it. Ties directly to your Ngondro refuge practice.
 
 ---
 

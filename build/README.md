@@ -36,7 +36,9 @@ That's it. The build syncs the markdown out of the working folder itself — no 
 - **Syncs** `COMPENDIUM — *.md` and the master catalog into `content/`, renaming to ASCII
   (`compendium-homage-verses-1-7.md`) so filenames never cause CI or URL trouble.
 - **Parses** each `## VERSE N — topic` block into a record: root text per translator,
-  commentary entries per teacher, and the "Across the commentaries" synthesis.
+  commentary entries per teacher. The "Across the commentaries" paragraphs are private preparation:
+  the sync leaves them out. What readers see there comes from `content/verse-notes.json`, which
+  also holds each verse's title, one-line summary and group question, and the rows of the finder on `/verses`.
 - **Orders** translations and commentators from `sources.json`, so Garchen leads the root
   text and Garchen Rinpoche leads the commentaries no matter what order the markdown is in.
 - **Attaches attribution** from `sources.json`. GR, HHDL, KTGR and KS entries carry no inline

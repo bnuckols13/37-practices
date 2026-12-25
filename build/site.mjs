@@ -7,6 +7,7 @@
  *
  * Writes
  *   verses/index.html + verses/<n>.html   one page per verse (homage, 1-37, colophon)
+ *   handout.html                          every verse with one question, for printing
  *   learn/index.html + learn/<slug>.html  published articles only
  *   sitemap.xml, robots.txt, llms.txt, feed.xml
  *   the <head> block (analytics tag, description, canonical, Open Graph, icons,
@@ -38,6 +39,7 @@ const OUT = PREVIEW ? path.join(ROOT, '.preview') : ROOT;
 
 const SITE = JSON.parse(fs.readFileSync(path.join(HERE, 'site.json'), 'utf8'));
 const DATA = JSON.parse(fs.readFileSync(path.join(HERE, 'verses.json'), 'utf8'));
+const NOTES = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'verse-notes.json'), 'utf8'));
 const ORIGIN = SITE.origin.replace(/\/$/, '');
 
 const problems = [];
@@ -104,11 +106,10 @@ function verseName(v) {
   return `Verse ${v.n}`;
 }
 function verseTitle(v) {
-  const t = SITE.verseTitles?.[String(v.n)] || cap(v.topic);
-  return isNum(v) ? `Verse ${v.n}: ${t}` : `${verseName(v)}: ${t}`;
+  return `${verseName(v)}: ${v.topic}`;
 }
 function verseLabel(v) {           // short, for lists and links
-  return isNum(v) ? `${v.n}. ${SITE.verseTitles?.[String(v.n)] || cap(v.topic)}` : verseName(v);
+  return isNum(v) ? `${v.n}. ${v.topic}` : verseName(v);
 }
 
 /* -------------------------------------------------------------- articles */
@@ -318,7 +319,8 @@ const LD = {
     inLanguage: SITE.language, publisher: { '@id': ID.org }
   }),
   organization: () => ({
-    '@type': 'Organization', '@id': ID.org, name: SITE.publisherName, url: url('/')
+    '@type': 'Organization', '@id': ID.org, name: SITE.publisherName, url: url('/'),
+    logo: { '@type': 'ImageObject', url: url('/assets/apple-touch-icon.png') }
   }),
   text: () => ({
     '@type': 'Book', '@id': ID.text, name: SITE.text.title,
@@ -425,7 +427,7 @@ ${body}
   <p class="foot-ded">"May the benefit of this project surpass all our expectations and make many, many people happy."</p>
   <nav class="foot-links" aria-label="Footer">
     <a href="/">Home</a><a href="/verses">All 37 verses</a><a href="/learn">Learn</a>
-    <a href="/toolkit">Facilitator guide</a><a href="/toolkit#register">Register a group</a><a href="/feed.xml">RSS</a>${SITE.analytics?.script ? `
+    <a href="/toolkit">Facilitator guide</a><a href="/handout">Printable handout</a><a href="/toolkit#register">Register a group</a><a href="/feed.xml">RSS</a>${SITE.analytics?.script ? `
     <a href="/privacy">Privacy</a><a href="#" data-consent-open>Cookie choices</a>` : ''}
   </nav>
   <p class="foot-sub">Dedicated with gratitude to Garchen Rinpoche</p>
@@ -442,19 +444,33 @@ function crumbs(trail) {
 }
 
 function cta(pageType) {
-  const nl = SITE.newsletter?.action ? `
-  <form class="signup" action="${esc(SITE.newsletter.action)}" method="post">
-    <p class="cta-h">${esc(SITE.newsletter.heading)}</p>
-    <p>${esc(SITE.newsletter.body)}</p>
-    <label class="sr" for="nl-email">Email</label>
-    <input id="nl-email" type="email" name="${esc(SITE.newsletter.emailField)}" required autocomplete="email" placeholder="you@example.org">
-    <button type="submit">Sign up</button>
-  </form>` : '';
   return `<aside class="cta">
   <p class="cta-h">Study this with others</p>
   <p>Four to eight people and this text are enough to begin. The free facilitator guide has a ten-week plan, a script for each session, and an invitation you can send to your sangha.</p>
   <p class="cta-row"><a class="btn" href="/toolkit" data-cta="${pageType}_invite_band">Open the facilitator guide</a><a class="btn ghost" href="/toolkit#register" data-cta="${pageType}_register">Register your group</a></p>
-</aside>${nl}`;
+</aside>
+${signup()}`;
+}
+
+// The book-news box. The same markup goes into the hand-written pages between
+// <!-- signup:begin --> and <!-- signup:end -->. assets/signup.js sends it without leaving
+// the page; with scripts off, the form still posts and the mail service shows its own thanks.
+function signup() {
+  const nl = SITE.newsletter;
+  if (!nl?.action) return '';
+  return `<form class="signup" id="newsForm" action="${esc(nl.action)}" method="post">
+  <p class="signup-h">${esc(nl.heading)}</p>
+  <p>${esc(nl.body)}</p>
+  <input type="hidden" name="subject" value="37 Practices: book news sign-up">
+  <input type="hidden" name="list" value="Book news">
+  <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none">
+  <p class="signup-row"><label for="nl-email">Your email</label>
+  <input id="nl-email" type="email" name="${esc(nl.emailField)}" required autocomplete="email">
+  <button type="submit">Sign up</button></p>
+  <p class="signup-msg" role="status" aria-live="polite" hidden></p>
+  <p class="signup-note">${esc(nl.note)} <a href="/privacy">Privacy</a></p>
+</form>
+<script src="/assets/signup.js" defer></script>`;
 }
 
 /* ------------------------------------------------------------ renderers */
@@ -463,11 +479,12 @@ function renderVerse(v, i, articles) {
   const prev = VERSES[i - 1], next = VERSES[i + 1];
   const title = verseTitle(v);
   const docTitle = fit(`${title} | The 37 Practices of a Bodhisattva`, `${title} | 37 Practices`, title);
-  const nComm = v.commentaries.length;
-  const names = v.commentaries.map(c => DATA.commentators[c.key]?.name).filter(Boolean);
-  const description = isNum(v)
-    ? clip(`Verse ${v.n} of the 37 Practices of a Bodhisattva, on ${(SITE.verseTitles?.[String(v.n)] || v.topic).toLowerCase()}: the root text in ${v.rootText.length} translations, with commentary from ${names.slice(0, 2).join(', ')}${nComm > 2 ? ` and ${nComm - 2} other teachers` : ''}.`)
-    : clip(`${verseName(v)} of the 37 Practices of a Bodhisattva by Gyalse Tokme Zangpo, in ${v.rootText.length} translation${v.rootText.length > 1 ? 's' : ''} with commentary from ${nComm} teachers.`);
+  const said = v.commentaries.filter(c => !c.pointer);
+  const talks = v.commentaries.filter(c => c.pointer);
+  const of37 = isNum(v) ? `Verse ${v.n} of the 37 Practices of a Bodhisattva` : `${verseName(v)} of the 37 Practices of a Bodhisattva`;
+  const nTrans = ['one translation', 'two translations', 'three translations'][v.rootText.length - 1];
+  const description = [`${v.line} ${of37}, in ${nTrans} with commentary.`, `${v.line} ${of37}, with commentary.`, `${v.line} ${of37}.`]
+    .find(d => d.length <= 165) || clip(`${v.line} ${of37}.`);
   const trail = [{ name: 'Home', path: '/' }, { name: 'The 37 Practices', path: '/verses' }, { name: verseName(v), path: versePath(v) }];
 
   const root = v.rootText.map(r => {
@@ -479,15 +496,15 @@ function renderVerse(v, i, articles) {
 </figure>`;
   }).join('\n');
 
-  const synth = v.synthesis ? `<section class="synth">
-  <h2>A facilitator's reading across the commentaries</h2>
-  <p>${cap(v.synthesis)}</p>
-  <p class="keyline">${v.commentaries.map(c => `<abbr title="${esc(DATA.commentators[c.key]?.name)}">${c.key}</abbr> ${esc(DATA.commentators[c.key]?.name)}`).join(' · ')}</p>
-</section>` : '';
+  const synth = `<section class="synth">
+  <h2>Across the commentaries</h2>
+  <p>${v.note}</p>
+  <p class="ask"><strong>A question for your group.</strong> ${esc(v.ask)}</p>
+</section>`;
 
   const comm = v.commentaries.length ? `<section class="comm">
   <h2>What the teachers say</h2>
-${v.commentaries.map(c => {
+${said.map(c => {
     const m = DATA.commentators[c.key] || {};
     return `  <div class="teacher" id="${c.key.toLowerCase()}">
     <h3>${esc(m.name)} <span class="lin">${esc(m.lineage || '')}</span></h3>
@@ -495,6 +512,11 @@ ${v.commentaries.map(c => {
     <p class="src">Full commentary: <a href="${m.url}" target="_blank" rel="noopener">${esc(new URL(m.url).hostname.replace(/^www\./, ''))}</a>${m.urlNote ? ` <span class="note">(${esc(m.urlNote)})</span>` : ''}</p>
   </div>`;
   }).join('\n')}
+${talks.length ? `  <h3>Recorded talks and subscriber pages</h3>
+  <ul class="talks">${talks.map(c => {
+    const m = DATA.commentators[c.key] || {};
+    return `<li><a href="${m.url}" target="_blank" rel="noopener">${esc(m.name)}</a>: ${c.html}</li>`;
+  }).join('')}</ul>` : ''}
 ${v.further ? `  <p class="further">Further reading: ${esc(v.further.name)}, ${esc(v.further.note)}</p>` : ''}
 </section>` : '';
 
@@ -526,12 +548,14 @@ ${v.further ? `  <p class="further">Further reading: ${esc(v.further.name)}, ${e
 ${crumbs(trail)}
 <p class="kicker">${esc(v.blockTitle)}${isNum(v) ? ` · Verse ${v.n} of 37` : ''}</p>
 <h1>${esc(title)}</h1>
-<p class="lede">${lede}</p>
+<p class="lede">${esc(v.line)}</p>
+<p class="context">${lede}</p>
 <p class="byline">Updated <time datetime="${VERSES_DATE}">${fmtDate(VERSES_DATE)}</time></p>
 ${root}
 ${synth}
 ${comm}
 ${rel}
+${v.care ? `<p class="care">${v.care}</p>` : ''}
 <p class="browse"><a href="/study-the-verses#${isNum(v) ? 'v' + v.n : v.n}" data-cta="verse_open_browser">Compare all translations and commentaries side by side</a></p>
 ${pager}
 ${cta('verse')}
@@ -544,6 +568,68 @@ ${cta('verse')}
   });
 }
 
+// The study groups' opening question, answered with verses. Which row a visitor opens is
+// not sent to analytics: "Addiction or despair" says something about the person.
+function finder() {
+  const f = NOTES.finder;
+  const articles = new Map(loadArticles().map(x => [x.slug, x]));
+  const care = k => NOTES.care[k] ? `<p class="care">${inline(NOTES.care[k])}</p>` : '';
+  const rows = f.rows.map(r => {
+    const links = r.verses.map(n => byKey.get(String(n)) || fail(`content/verse-notes.json: finder row "${r.label}" lists unknown verse ${n}`)).filter(Boolean)
+      .map(v => `<li><a href="${versePath(v)}">${esc(verseLabel(v))}</a><span class="vl">${esc(v.line)}</span></li>`);
+    const a = r.article && articles.get(r.article);
+    if (r.article && a?.status !== 'published') fail(`content/verse-notes.json: finder row "${r.label}" points at ${r.article}, which is not published`);
+    if (a) links.unshift(`<li><a href="/learn/${a.slug}">${esc(a.title)}</a></li>`);
+    return `<details name="finder"><summary>${esc(r.label)}</summary><ul>${links.join('')}</ul>${care(r.care)}</details>`;
+  }).join('\n');
+  return `<section class="finder" id="refuge">
+<h2>${esc(f.heading)}</h2>
+<p>${esc(f.intro)}</p>
+${rows}
+</section>`;
+}
+
+// Every verse with one question, on paper. The verses are Adam Pearcey's translation because
+// its licence (CC BY-NC 4.0) allows copies to be handed out with credit.
+function renderHandout() {
+  const pathName = '/handout';
+  const title = 'The 37 Practices of a Bodhisattva: Group Handout';
+  const description = 'All 37 verses of The 37 Practices of a Bodhisattva with one discussion question for each, free to print and hand out to a study group.';
+  const t = DATA.translations.pearcey;
+  const trail = [{ name: 'Home', path: '/' }, { name: 'Group handout', path: pathName }];
+  const blocks = DATA.blocks.map(b => `<section class="block">
+<h2>${esc(b.title)}</h2>
+${b.verses.map(k => byKey.get(String(k))).filter(Boolean).map(v => {
+    const r = v.rootText.find(x => x.key === 'pearcey');
+    if (!r) { fail(`handout: verse ${v.n} has no Pearcey translation`); return ''; }
+    return `<div class="hv"><h3>${esc(isNum(v) ? `${v.n}. ${v.topic}` : verseName(v))}</h3>
+${r.stanzas.map(s => `<p class="ht">${esc(s).replace(/\*([^*]+)\*/g, '<em>$1</em>').replace(/\n/g, '<br>')}</p>`).join('')}
+<p class="hq">${esc(v.ask)}</p></div>`;
+  }).join('\n')}
+</section>`).join('\n');
+  const ld = [
+    { '@type': 'WebPage', '@id': url(pathName) + '#page', url: url(pathName), name: title, description,
+      isPartOf: { '@id': ID.website }, about: { '@id': ID.text }, breadcrumb: breadcrumbs(trail),
+      inLanguage: SITE.language, isAccessibleForFree: true },
+    LD.text(), LD.website()
+  ];
+  const body = `<main class="wrap handout">
+${crumbs(trail)}
+<h1>The 37 Practices of a Bodhisattva</h1>
+<p class="lede">Every verse, with one question for your group under each.</p>
+<p class="cta-row"><a class="btn" href="${SITE.handoutPdf}" data-cta="handout_pdf">Download the PDF</a></p>
+<p class="credit">By ${esc(SITE.text.author)} (${esc(SITE.text.authorDates)}). Translated by <a href="${t.url}">Adam Pearcey</a>, Lotsawa House, 2006, and shared under <a href="${t.licenseUrl}">CC BY-NC 4.0</a>: copy it freely with this credit, for non-commercial use only. The section headings, verse titles and questions were added by 37practices.space.</p>
+${blocks}
+<section class="block help">
+<h2>If someone in the group needs help</h2>
+<p class="care">${inline(NOTES.care.harm)}</p>
+<p class="care">${inline(NOTES.care.despair)}</p>
+</section>
+${cta('handout')}
+</main>`;
+  return page({ title: fit(title), head: seoHead({ title, description, pathName, ld }), body, active: '/toolkit', pageType: 'handout' });
+}
+
 function renderVerseIndex() {
   const pathName = '/verses';
   const title = 'The 37 Practices of a Bodhisattva: All 37 Verses';
@@ -552,7 +638,7 @@ function renderVerseIndex() {
   const blocks = DATA.blocks.map(b => `<section class="block">
   <h2>${esc(b.title)}</h2>
   <ol class="vlist">${b.verses.map(k => byKey.get(String(k))).filter(Boolean).map(v =>
-    `<li><a href="${versePath(v)}"><span class="vn">${isNum(v) ? v.n : '·'}</span>${esc(isNum(v) ? (SITE.verseTitles?.[String(v.n)] || cap(v.topic)) : verseName(v))}</a></li>`).join('')}</ol>
+    `<li><a href="${versePath(v)}"><span class="vn">${isNum(v) ? v.n : '·'}</span><span><span class="vt">${esc(isNum(v) ? v.topic : verseName(v))}</span><span class="vl">${esc(v.line)}</span></span></a></li>`).join('')}</ol>
 </section>`).join('\n');
   const ld = [
     {
@@ -569,8 +655,10 @@ function renderVerseIndex() {
 ${crumbs(trail)}
 <p class="kicker">Gyalse Tokme Zangpo · ${esc(SITE.text.authorDates)}</p>
 <h1>The 37 Practices of a Bodhisattva</h1>
-<p class="lede"><cite>${esc(SITE.text.title)}</cite> is a Tibetan poem of thirty-seven short verses, composed by ${esc(SITE.text.author)} in the fourteenth century at the ${esc(SITE.text.composed)}. Each verse names one practice and ends with the refrain "this is the practice of a bodhisattva." The text moves from the value of a human life, through refuge and the three capacities, to exchanging self and others, working with adversity, the six perfections, and daily conduct.</p>
-<p>Each page below gives the verse in three English translations and a summary of what seven teachers, from Garchen Rinpoche to the Dalai Lama, say about it.</p>
+<p class="lede"><cite>${esc(SITE.text.title)}</cite> is a Tibetan poem of thirty-seven short verses, composed by ${esc(SITE.text.author)} in the fourteenth century at the ${esc(SITE.text.composed)}.</p>
+${finder()}
+<p>Each verse names one practice and ends with the refrain "this is the practice of a bodhisattva." The text moves from the value of a human life, through refuge and the three capacities, to exchanging self and others, working with adversity, the six perfections, and daily conduct.</p>
+<p>Each verse has its own page, with three English translations, summaries of what Garchen Rinpoche, the Dalai Lama and other teachers say about it, and one question for a group. All thirty-seven are also on <a href="/handout" data-cta="verses_handout">a handout you can print</a>.</p>
 ${blocks}
 ${cta('verse_index')}
 </main>`;
@@ -608,6 +696,7 @@ ${a.faq.map(f => `  <h3>${esc(f.q)}</h3>\n  <p>${inline(f.a, ctx)}</p>`).join('\
   const ld = [
     {
       '@type': 'Article', '@id': url(pathName) + '#article', headline: a.title,
+      image: url(a.image || SITE.ogImage),
       description: a.description, datePublished: date, dateModified: updated || date,
       author: { '@type': 'Person', name: author, ...(SITE.defaultAuthor.url && author === SITE.defaultAuthor.name ? { url: SITE.defaultAuthor.url } : {}) },
       publisher: { '@id': ID.org }, mainEntityOfPage: url(pathName), inLanguage: SITE.language,
@@ -688,13 +777,14 @@ ${cta('learn_index')}
 function injectHead(file, cfg) {
   const f = path.join(ROOT, file);
   if (!fs.existsSync(f)) { warn(`${file} not found; no SEO block written.`); return; }
-  let html = fs.readFileSync(f, 'utf8');
+  let html = fs.readFileSync(f, 'utf8').replace(/\r/g, '');   // LF, so a rebuild shows only real changes
   const title = cfg.title || (html.match(/<title>([^<]*)<\/title>/) || [])[1] || SITE.siteName;
   if (cfg.title) html = html.replace(/<title>[^<]*<\/title>/, `<title>${esc(cfg.title)}</title>`);
   html = html.replace(/\n?<!-- seo:begin -->[\s\S]*?<!-- seo:end -->/, '');
   html = html.replace(/\n?<meta name="description"[^>]*>/gi, '').replace(/\n?<link rel="canonical"[^>]*>/gi, '');
   // The block below carries the analytics tag; a copy left in the page would count every visit twice.
   html = html.replace(/\n?<script src="\/?assets\/analytics\.js"><\/script>/gi, '');
+  html = html.replace(/<!-- signup:begin -->[\s\S]*?<!-- signup:end -->/, () => `<!-- signup:begin -->\n${signup()}\n<!-- signup:end -->`);
   const ld = (cfg.jsonld || []).map(k => LD[k]?.()).filter(Boolean);
   if (cfg.path !== '/') ld.push(breadcrumbs([{ name: 'Home', path: '/' }, { name: stripTags(title).split(/ [—|:] /)[0], path: cfg.path }]));
   const block = `\n<!-- seo:begin -->\n${seoHead({ title: stripTags(title), description: cfg.description, pathName: cfg.path, ld, noindex: cfg.noindex })}\n<!-- seo:end -->`;
@@ -743,7 +833,7 @@ function llms(articles) {
   const pages = SITE.pages;
   return `# ${SITE.siteName}
 
-> ${pages['index.html'].description} The site gathers the root text in three English translations with commentary from seven teachers for every verse, a free ten-week facilitator guide for sangha study groups, and articles on practice.
+> ${pages['index.html'].description} The site gathers the root text in three English translations with summaries of commentary by seven teachers, a free ten-week facilitator guide for sangha study groups, and articles on practice.
 
 Key facts:
 - ${SITE.text.title} (also called ${SITE.text.alternateNames.slice(0, 2).join('; ')}) is a Tibetan poem by ${SITE.text.author} (${SITE.text.authorDates}), composed at the ${SITE.text.composed}.
@@ -754,11 +844,12 @@ Key facts:
 ## Start here
 - [Home](${url('/')}): the study-group initiative, the ten-week plan, the monthly Q&A with Olga, and the book.
 - [All 37 verses](${url('/verses')}): the verse list by section, one page per verse.
-- [Compare commentaries](${url('/study-the-verses')}): every verse side by side in three translations and seven commentaries.
+- [Compare commentaries](${url('/study-the-verses')}): every verse side by side, with the translations and commentaries together.
+- [Group handout](${url('/handout')}): all 37 verses with one discussion question each, to print.
 - [Facilitator guide](${url('/toolkit')}): ${pages['toolkit.html'].description}
 
 ## Verses
-${VERSES.map(v => `- [${verseTitle(v)}](${url(versePath(v))})`).join('\n')}
+${VERSES.map(v => `- [${verseTitle(v)}](${url(versePath(v))}): ${v.line}`).join('\n')}
 ${articles.length ? `
 ## Articles
 ${articles.map(a => `- [${a.title}](${url('/learn/' + a.slug)}): ${a.description}`).join('\n')}
@@ -811,6 +902,7 @@ const live = all.filter(a => a.status === 'published');
 const outputs = [];
 VERSES.forEach((v, i) => outputs.push([`verses/${verseSlug(v)}.html`, renderVerse(v, i, shown)]));
 outputs.push(['verses/index.html', renderVerseIndex()]);
+outputs.push(['handout.html', renderHandout()]);
 for (const a of shown) outputs.push([`learn/${a.slug}.html`, renderArticle(a)]);
 outputs.push(['learn/index.html', renderLearnIndex(shown)]);
 
@@ -841,6 +933,7 @@ const entries = [
   ...Object.entries(SITE.pages).filter(([, c]) => !c.noindex).map(([f, c]) => ({ path: c.path, lastmod: gitDate(f) })),
   { path: '/verses', lastmod: versesDate },
   ...VERSES.map(v => ({ path: versePath(v), lastmod: versesDate })),
+  { path: '/handout', lastmod: versesDate },
   ...(live.length ? [{ path: '/learn', lastmod: live.reduce((m, a) => (String(a.updated || a.date) > m ? String(a.updated || a.date) : m), versesDate) }] : []),
   ...live.map(a => ({ path: `/learn/${a.slug}`, lastmod: String(a.updated || a.date) }))
 ];

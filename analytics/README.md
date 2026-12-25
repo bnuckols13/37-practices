@@ -96,10 +96,10 @@ the GA4 event tag, and (for a new event name) to the trigger regex.
 
 | Event | Fired when | Parameters | Key event |
 |---|---|---|---|
-| `generate_lead` | Group registration form sent successfully (toolkit) | `form_id`, `lead_type` = `group_registration`, `meeting_format` | yes |
+| `generate_lead` | Group registration form sent (toolkit), or the book-news box sent (most pages) | `form_id`, `lead_type` = `group_registration` or `book_news`, `meeting_format` | yes |
 | `question_submitted` | Q&A question form sent successfully (toolkit) | `form_id` | yes |
 | `contact_email_click` | Any `mailto:` link clicked | `link_url` | yes |
-| `form_start` | First focus inside either toolkit form | `form_id` | |
+| `form_start` | First focus inside a toolkit form or the book-news box | `form_id` | |
 | `cta_click` | Any element with `data-cta` clicked | `cta_id`, `link_url` | |
 | `toolkit_tab_view` | A toolkit tab chosen | `tab_id` | |
 | `verse_view` | A verse opened in Study the Verses (including the first one) | `verse_id`, `verse_number`, `verse_topic`, `block` | |

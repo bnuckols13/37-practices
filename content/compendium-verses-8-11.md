@@ -38,8 +38,6 @@
 
 **DKR (your notes):** *…*
 
-**Across the commentaries:** the traditional readings (GR, KS) take the realms as real destinations; KTGR and KM read them as confused appearance and reactive states — and AB quietly bridges by relocating the verse's force into the psychology of restraint under pressure. Good group question: what does this verse ask of you at the moment you *want* to act badly?
-
 ---
 
 ## VERSE 9 — Middling capacity: dewdrop pleasures, changeless liberation
@@ -75,8 +73,6 @@
 **KM:** [Tricycle v9](https://tricycle.org/article/37-practices-of-the-bodhisattva-verse-9/): nirvana reframed as the ongoing process of letting go amid change — "freedom in the experiencing and engaging of life itself." [Talk 4](https://unfetteredmind.org/series-chapter/37-practices-4-2006-37p04/): freedom is recognizing what doesn't change beneath constant change.
 
 **DKR (your notes):** *…*
-
-**Across the commentaries:** everyone agrees the dewdrop is the diagnosis; they differ on the prescription's flavor — a *state* to attain (HHDL, KS, AB) vs. a *process* of releasing (KM). HHDL's correction about nirvana ≠ annihilation is worth quoting for any group member carrying that misreading.
 
 ---
 
@@ -114,8 +110,6 @@
 
 **DKR (your notes):** *…*
 
-**Across the commentaries:** the mother-recognition argument is universal, but notice the two-sided definitions (KS's compassion+wisdom, GR's awareness+realized, AB's seven-part method) — three different scaffoldings for the same generation of mind. This is the hinge verse of the whole text: everything after it assumes the aspiration is alive.
-
 ---
 
 ## VERSE 11 — Exchanging self and other
@@ -151,7 +145,5 @@
 **KM:** [Talk 5, "Compassion Without Limits"](https://unfetteredmind.org/series-chapter/37-practices-5-2006-37p05/) (vv11–13): distinguishes pain (sensation) from suffering (reaction) — "the problem is not whether you suffer—it's whether you try to avoid suffering." [Tricycle v11](https://tricycle.org/article/37-practices-of-the-bodhisattva-verse-11/) replies: pursuing happiness directly makes relationships transactional; "when you are fully engaged in something, questions of happiness don't arise."
 
 **DKR (your notes):** *…*
-
-**Across the commentaries:** notable convergence on *guardrails* — KTGR (this takes years), AB (emptiness prevents martyrdom), KS (feel first or it's lip-service), KM (don't make it another happiness-strategy). The teachers seem more worried about premature or fake exchange than about reluctance. Strong session pairing with your Ngondro practice: tonglen instructions appear here in four distinct forms.
 
 ---

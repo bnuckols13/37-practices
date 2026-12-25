@@ -76,7 +76,8 @@
     (d.head || d.documentElement).appendChild(s);
   }
   var live = false;
-  if (location.protocol !== 'file:') {
+  // A copy opened from disk or from a local preview server is not a visit.
+  if (location.protocol !== 'file:' && !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
     if (MODE === 'gtm' && /^GTM-[A-Z0-9]+$/.test(GTM_ID)) {
       live = true;
       w.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });

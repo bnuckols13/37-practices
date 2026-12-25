@@ -38,8 +38,6 @@
 
 **DKR (your notes):** *…*
 
-**Across the commentaries:** the shared definition is negative — generosity is the *absence of the return-loop*. GR's tax-paying paramita is the most startling lay application in the whole compendium; AB's mosquito test the most honest self-check.
-
 ---
 
 ## VERSE 26 — Discipline
@@ -75,8 +73,6 @@
 **KM:** [Talk 10](https://unfetteredmind.org/series-chapter/37-practices-10-2006-37p10/) — includes his treatment of the bodhisattva vow vs. individual precepts and how vows are violated at the levels of intention and will. [Tricycle v26](https://tricycle.org/article/37-practices-of-the-bodhisattva-verse-26/) (video/subscriber).
 
 **DKR (your notes):** *…*
-
-**Across the commentaries:** the verse's own joke ("simply a joke" / "absurd") is every teacher's anchor — competence before altruism. Nagarjuna's three-practitioners line (via KS) gives the group the full arc: keep the rule, don't worship the rule.
 
 ---
 
@@ -114,8 +110,6 @@
 
 **DKR (your notes):** *…*
 
-**Across the commentaries:** HHDL's criterion cuts deepest — patience only counts when you *could* retaliate. The "harm-doer as treasure" economy (verse's own image) is unpacked identically by AB and KTGR: no adversity, no virtue-wealth. KS's third patience (unafraid of emptiness) links this verse back to 22–24.
-
 ---
 
 ## VERSE 28 — Diligence
@@ -151,8 +145,6 @@
 **KM:** [Talk 10](https://unfetteredmind.org/series-chapter/37-practices-10-2006-37p10/). [Tricycle v28](https://tricycle.org/article/37-practices-of-the-bodhisattva-verse-28/) (video/subscriber).
 
 **DKR (your notes):** *…*
-
-**Across the commentaries:** KS's "joyous, never grim" and KTGR's "from love, not obligation" answer the verse's apparent severity — the fire-on-head image sets the *urgency*, not the mood. KS's three lazinesses with antidotes is ready-made group material: everyone recognizes theirs.
 
 ---
 
@@ -190,8 +182,6 @@
 
 **DKR (your notes):** *…*
 
-**Across the commentaries:** unanimous on the core mechanic — calm alone is a cul-de-sac (even blissful formless states); only calm *joined with insight* liberates. KS's warning that even correct-sounding thoughts are still concepts is the subtlest point, and GR's equalization technique turns the whole adversity block (12–21) into a concentration method.
-
 ---
 
 ## VERSE 30 — Wisdom
@@ -227,7 +217,5 @@
 **KM:** [Talk 10](https://unfetteredmind.org/series-chapter/37-practices-10-2006-37p10/) — perfection operates "free from the three domains," illustrated by a student spontaneously helping a fallen elderly man. [Tricycle v30](https://tricycle.org/article/37-practices-of-the-bodhisattva-verse-30/) (video/subscriber).
 
 **DKR (your notes):** *…*
-
-**Across the commentaries:** the three-spheres teaching is the thread — every paramita done *with* a solid giver, act, and recipient stays worldly; done without them, it's transcendent. KS's five blind men and KM's spontaneous-helping story are the two ends of the same point: wisdom is what lets the other five actually see.
 
 ---

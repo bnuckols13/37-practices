@@ -1,10 +1,36 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "37-practices.vercel.app"
+        }
+      ],
+      "destination": "https://37practices.space/:path*",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
-      "source": "/(build|content|scripts)/(.*)",
-      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        }
+      ]
     }
   ]
 }

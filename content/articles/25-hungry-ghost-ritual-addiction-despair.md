@@ -24,7 +24,7 @@ faq:
   - q: Is this a traditional Tibetan Buddhist ritual?
     a: No. It is one person's ritual, assembled from prayers of more than one tradition. It is not a liturgy of Garchen Buddhist Institute or of any teacher. For the traditional practices done on behalf of the dead, ask a qualified teacher.
   - q: Can a ritual like this treat opioid addiction?
-    a: No. It is a prayer, and it does not replace medical care or treatment. In the United States, SAMHSA's National Helpline at 1-800-662-4357 gives free, confidential treatment referrals at any hour, and the 988 Suicide and Crisis Lifeline answers calls and texts to 988.
+    a: No. It is a prayer, and it does not replace medical care or treatment. In the United States, SAMHSA's National Helpline at [1-800-662-4357](tel:+18006624357) gives free, confidential treatment referrals at any hour, and the 988 Suicide and Crisis Lifeline answers calls and texts to [988](tel:988).
   - q: How do you feed hungry ghosts in Buddhism?
     a: In this ritual the hungry ghosts are invited with a verse, offered the awakened mind and compassionate heart of the person praying, along with rice, chocolate or another offering if they have brought one, addressed with love and wished onward to a new realm. The Gate of Sweet Nectar, the invitation used in step 2, belongs to a full liturgy for feeding hungry spirits.
   - q: Do I need an empowerment to do this ritual?
@@ -133,4 +133,4 @@ It is one person's ritual, assembled from prayers of more than one tradition, wh
 
 ## Where can someone get help with addiction or despair right now?
 
-In the United States, SAMHSA's National Helpline at 1-800-662-4357 gives free and confidential treatment referrals at any hour, and the 988 Suicide and Crisis Lifeline answers calls and texts to 988. If someone is in immediate danger, call 911.
+In the United States, SAMHSA's National Helpline at [1-800-662-4357](tel:+18006624357) gives free and confidential treatment referrals at any hour, and the 988 Suicide and Crisis Lifeline answers calls and texts to [988](tel:988). If someone is in immediate danger, call [911](tel:911).

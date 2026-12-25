@@ -23,6 +23,11 @@ const COMPENDIUM_DIR = process.env.COMPENDIUM_DIR
 
 const SOURCES = JSON.parse(fs.readFileSync(path.join(HERE, 'sources.json'), 'utf8'));
 
+// Reader-facing titles, one-line summaries, notes and group questions, one entry per verse.
+// The compendium's "Across the commentaries" paragraphs are private preparation and stay out
+// of everything this script writes.
+const NOTES = JSON.parse(fs.readFileSync(path.join(CONTENT, 'verse-notes.json'), 'utf8'));
+
 const problems = [];
 const warnings = [];
 const fail = m => problems.push(m);
@@ -98,7 +103,10 @@ function sync() {
     if (!/^(COMPENDIUM|COMMENTARIES)/i.test(f) || !/\.md$/i.test(f)) continue;
     let dest = asciiName(f);
     if (/master-catalog/.test(dest)) dest = 'commentaries-catalog.md';
-    fs.copyFileSync(path.join(COMPENDIUM_DIR, f), path.join(CONTENT, dest));
+    // This repo is public, and the "Across the commentaries" paragraphs are private preparation.
+    const text = fs.readFileSync(path.join(COMPENDIUM_DIR, f), 'utf8')
+      .replace(/^\*\*Across the commentaries:\*\*[\s\S]*?(?=^(?:-{3,}|#{1,4} |\*\*[^*\n]+:\*\*)|(?![\s\S]))/gm, '');
+    fs.writeFileSync(path.join(CONTENT, dest), text, 'utf8');
     n++;
   }
   console.log(`  synced ${n} markdown file(s) -> content/`);
@@ -307,6 +315,45 @@ function assemble() {
   return out;
 }
 
+/* ------------------------------------------------------------ reader text */
+
+// The compendium's shorthand, spelled out: vv10–15, v13, KTGR.
+function spellOut(html) {
+  return html.replace(/^\(Brief\.\)\s*/, '').split(/(<[^>]+>)/).map(part => part.startsWith('<') ? part : part
+    .replace(/\bvv\.?\s?(\d+[–-]\d+)/g, 'verses $1')
+    .replace(/\bv\.?\s?(\d+)\b/g, 'verse $1')
+    .replace(/\bKTGR\b/g, 'Khenpo Tsultrim Gyamtso')
+    .replace(/\(video\/subscriber\)/g, '(video, for subscribers)')
+    .replace(/\(subscriber\)/g, '(for subscribers)')).join('');
+}
+
+function addReaderText(verses) {
+  const care = {};
+  for (const [k, t] of Object.entries(NOTES.care)) {
+    care[k] = esc(t).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>');
+  }
+  for (const v of verses) {
+    const note = NOTES.verses[String(v.n)];
+    if (!note) { fail(`Verse ${v.n}: no entry in content/verse-notes.json.`); continue; }
+    for (const k of ['title', 'line', 'note', 'ask'])
+      if (!note[k]) fail(`Verse ${v.n}: content/verse-notes.json has no "${k}".`);
+    if (note.care && !care[note.care]) fail(`Verse ${v.n}: unknown care line "${note.care}".`);
+    delete v.synthesis;
+    v.topic = note.title;
+    v.line = note.line;
+    v.note = inline(note.note || '');
+    v.ask = note.ask;
+    v.care = note.care ? care[note.care] : null;
+    // An entry that only records that a source is silent has nothing for a reader.
+    v.commentaries = v.commentaries.filter(c => !/^No commentary on/.test(c.html));
+    for (const c of v.commentaries) {
+      c.html = spellOut(c.html);
+      // "Winter Retreat verses 10–15 talk." names a recording and says nothing about the verse.
+      if (c.html.replace(/<[^>]+>/g, '').length < 70) c.pointer = true;
+    }
+  }
+}
+
 /* ------------------------------------------------------------------ render */
 
 function render(verses) {
@@ -347,6 +394,7 @@ function render(verses) {
 console.log('Study the Verses — build');
 sync();
 const verses = assemble();
+addReaderText(verses);
 
 if (problems.length) {
   console.error('\nBUILD FAILED\n');

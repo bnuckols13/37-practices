@@ -38,8 +38,6 @@
 
 **DKR (your notes):** *…*
 
-**Across the commentaries:** the philosophical range is real — HHDL explicitly *rejects* the mind-only reading the verse's first line suggests, while KTGR and KS teach it from within Mahamudra/alaya frameworks. For the group, KS's mind-map is the gentlest on-ramp; HHDL's "un-seeing" passage the deepest water. Don't try to resolve the Madhyamaka/Mahamudra difference in one session — display it.
-
 ---
 
 ## VERSE 23 — Attractive things: summer rainbows
@@ -76,8 +74,6 @@
 
 **DKR (your notes):** *…*
 
-**Across the commentaries:** the shared surprise — this verse *permits enjoyment*. KTGR, KS, and KM all land on appreciation-without-grasping rather than avoidance; AB adds the technical guardrail (like-an-illusion, not illusion); HHDL explains why this antidote outclasses the old asceticism. The deep answer to verse 21's provisional one.
-
 ---
 
 ## VERSE 24 — Adversity: the death of a child in a dream
@@ -113,7 +109,5 @@
 **KM:** [Talk 9](https://unfetteredmind.org/series-chapter/37-practices-09-2006-37p09/): painful experience recognized as mental construct — like losing possessions in a dream, no damage to your essential nature. His visible Tricycle line: "We can't disown our own experiences, and yet we continually do so." [Tricycle v24](https://tricycle.org/article/37-practices-of-the-bodhisattva-verse-24/)
 
 **DKR (your notes):** *…*
-
-**Across the commentaries:** vv23–24 are a matched pair — illusion-like view applied to what we want (23) and what we fear (24). The pastoral risk is real and the teachers meet it head-on: KS's "not enough to glibly think it's an illusion" and GR's suicide warning both insist this is trained insight, not bypassing. Handle with care in the group — grief is not to be talked out of, it's to be seen through, slowly.
 
 ---

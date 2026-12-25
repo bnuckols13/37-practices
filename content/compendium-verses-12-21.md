@@ -38,8 +38,6 @@
 
 **DKR (your notes):** *…*
 
-**Across the commentaries:** the karmic-creditor logic (GR, KTGR, KS) and the already-given logic (AB) are two different engines for the same non-retaliation; HHDL's story shows the verse *lived* rather than argued. Group question: which engine actually works on you when something is taken?
-
 ---
 
 ## VERSE 13 — When harmed though innocent: take on their suffering
@@ -75,8 +73,6 @@
 **KM:** [Talk 5](https://unfetteredmind.org/series-chapter/37-practices-5-2006-37p05/); [Tricycle v13](https://tricycle.org/article/37-practices-of-the-bodhisattva-verse-13/) reflection: how does the fantasy of control indicate a lack of freedom?
 
 **DKR (your notes):** *…*
-
-**Across the commentaries:** the extreme case is deliberate — every teacher reads it as the stress-test of verse 11's exchange. AB's point that your reaction changes the *perpetrator's* karma is the most distinctive addition; GR's "rehearse before the crisis" is the most practical.
 
 ---
 
@@ -114,8 +110,6 @@
 
 **DKR (your notes):** *…*
 
-**Across the commentaries:** three teachers independently conclude the slanderer is a *benefactor* (KTGR, KS, GR) via the same mechanism — pride is the real enemy and slander deflates it. KM names what the others assume: the verse is engineered to produce friction you're meant to feel.
-
 ---
 
 ## VERSE 15 — When publicly humiliated: see a teacher
@@ -151,8 +145,6 @@
 **KM:** [Tricycle v15](https://tricycle.org/article/37-practices-of-the-bodhisattva-verse-15/) (partially visible): shame arises from violating core values; distinguishes healthy shame from "toxic shame" rooted in childhood conditioning — and notes "to cause shame to another is usually a cause for regret," questioning shaming as a teaching method. [Talk 6](https://unfetteredmind.org/series-chapter/37-practices-6-2006-37p06/).
 
 **DKR (your notes):** *…*
-
-**Across the commentaries:** Atisha's line (via KS) is the whole verse in one sentence. KM adds the modern psychological caution the traditional commentaries lack — the healthy/toxic shame distinction matters for a Western group; the verse trains *your* response to humiliation, it doesn't license humiliating others.
 
 ---
 
@@ -190,8 +182,6 @@
 
 **DKR (your notes):** *…*
 
-**Across the commentaries:** the sickness/possession reframe is unanimous — the betrayal is evidence of *their* suffering. KS's boundary (love the person, still enforce the rule) is the crucial nuance for real communities and families; worth raising if the group treats these verses as passivity.
-
 ---
 
 ## VERSE 17 — When treated with contempt: honor them as your teacher
@@ -227,8 +217,6 @@
 **KM:** [Tricycle v17](https://tricycle.org/article/37-practices-of-the-bodhisattva-verse-17/) framing quote: "We judge ourselves by our motives, and others by their actions." [Talk 6](https://unfetteredmind.org/series-chapter/37-practices-6-2006-37p06/) treats rivalry/pride friction.
 
 **DKR (your notes):** *…*
-
-**Across the commentaries:** HHDL's private-visualization practice is the most concrete, immediately usable instruction in the whole adversity block — a ready-made group exercise. KS again supplies the anti-passivity guardrail.
 
 ---
 
@@ -266,8 +254,6 @@
 
 **DKR (your notes):** *…*
 
-**Across the commentaries:** this is the verse for the group member going through it. Three distinct consolations: purification-accelerating (GR), suffering-as-teacher (KTGR, KS), and isolation-dissolving (AB, KM). HHDL's version is the most historically moving — he was speaking to refugees about their actual lives.
-
 ---
 
 ## VERSE 19 — When prosperous and praised: no conceit
@@ -303,8 +289,6 @@
 **KM:** [Talk 7](https://unfetteredmind.org/series-chapter/37-practices-7-2006-37p07/): staying present in success as much as in despair. [Tricycle v19](https://tricycle.org/article/37-practices-of-the-bodhisattva-verse-19/) questions: what do you feel in your body when you succeed? Has success ever been harder to bear than failure?
 
 **DKR (your notes):** *…*
-
-**Across the commentaries:** vv18–19 are a deliberate pair — the two great obstacles, despondency and prosperity (HHDL flags this explicitly at v17's end). KM's Tricycle question ("success harder than failure?") makes the pair immediate for laypeople. HHDL's candor about lamas needing this most gives the verse teeth.
 
 ---
 
@@ -342,8 +326,6 @@
 
 **DKR (your notes):** *…*
 
-**Across the commentaries:** Shantideva's leather-soles image appears in four of them independently — it *is* the verse. KS's lion-and-stone and GR's one-chair are the teachable images; KM's "find what actually works for you" is the honest methodological note a group needs.
-
 ---
 
 ## VERSE 21 — Sense pleasures: salt water
@@ -379,8 +361,6 @@
 **KM:** [Talk 8](https://unfetteredmind.org/series-chapter/37-practices-8-2006-37p08/): desire as saltwater thirst. [Tricycle v21](https://tricycle.org/article/37-practices-of-the-bodhisattva-verse-21/) reply: examine the sensations of attachment directly, or regard the object "as you might a purely natural sound—perhaps leaves rustling in the wind."
 
 **DKR (your notes):** *…*
-
-**Across the commentaries:** KTGR's three models (Milarepa/Marpa/Gampopa) is the frame a lay group needs — the verse doesn't mandate renunciation of contact, it mandates the end of the thirst-loop. HHDL's structural marker matters for your arc: next session the text turns to emptiness.
 
 ---
 

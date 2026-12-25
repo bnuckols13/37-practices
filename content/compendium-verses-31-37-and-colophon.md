@@ -38,8 +38,6 @@
 
 **DKR (your notes):** *…*
 
-**Across the commentaries:** the spiritual-materialism verse. KTGR's Rechungpa story is its perfect illustration — even "defending the Dharma" can be the fault the verse warns about. For a group *leader* (you), this is the verse the whole launch plan already knew: check the seat.
-
 ---
 
 ## VERSE 32 — Don't speak of others' faults
@@ -75,8 +73,6 @@
 **KM:** [Talk 11](https://unfetteredmind.org/series-chapter/37-practices-11-2006-37p11/): gossiping about other practitioners' flaws strengthens your own reactivity and delays your own awakening. [Tricycle v32](https://tricycle.org/article/37-practices-of-the-bodhisattva-verse-32/) (video/subscriber).
 
 **DKR (your notes):** *…*
-
-**Across the commentaries:** the epistemic humility argument is unanimous — you can't tell who's a bodhisattva, so the safe policy is universal. AB and KS carve out the one exception (single, kind, genuinely helpful correction). Directly relevant to group norms: worth making explicit in session 1's container-setting.
 
 ---
 
@@ -114,8 +110,6 @@
 
 **DKR (your notes):** *…*
 
-**Across the commentaries:** Ben Gungyal's dirt-on-the-altar (AB) is the definitive story — the eight worldly concerns infiltrate even the shrine. For a brand-new group meeting in a friend's living room, this verse is quietly on point: watch what hosting, status, and belonging do to the practice.
-
 ---
 
 ## VERSE 34 — Abandon harsh words
@@ -151,8 +145,6 @@
 **KM:** [Talk 11](https://unfetteredmind.org/series-chapter/37-practices-11-2006-37p11/): harsh speech reinforces one's own confusion while harming others. [Tricycle v34](https://tricycle.org/article/37-practices-of-the-bodhisattva-verse-34/) (video/subscriber).
 
 **DKR (your notes):** *…*
-
-**Across the commentaries:** AB's distinction (forceful ≠ harsh; intention is the criterion) prevents the misreading that bodhisattvas can never speak strongly. Nagarjuna's honey/flowers/excrement typology (via KS) is instantly memorable group material.
 
 ---
 
@@ -190,8 +182,6 @@
 
 **DKR (your notes):** *…*
 
-**Across the commentaries:** all agree on timing (catch it small — KS's cloud-wisp); the interesting split is on the *verb*. GR/AB/KTGR wield remedies as weapons; KM insists "crushing" means fully experiencing, not suppressing. Both are in the tradition; a rich discussion for practitioners who've tried each and hit its failure mode.
-
 ---
 
 ## VERSE 36 — In everything, watch the mind, benefit others
@@ -228,8 +218,6 @@
 
 **DKR (your notes):** *…*
 
-**Across the commentaries:** every teacher reads "in short" literally — this verse *is* the text. Atisha's company/alone rule (AB), KS's name-address device, and HHDL's identity-based self-talk are three concrete forms of the same continuous practice. A natural closing-session verse to send the group home with.
-
 ---
 
 ## VERSE 37 — Dedicate the merit
@@ -265,8 +253,6 @@
 **KM:** [Talk 12](https://unfetteredmind.org/series-chapter/37-practices-12-2006-37p12/): dedication done through presence rather than conceptual effort. [Tricycle v37](https://tricycle.org/article/37-practices-of-the-bodhisattva-verse-37/) (video/subscriber).
 
 **DKR (your notes):** *…*
-
-**Across the commentaries:** KS's ocean-drop vs. hot-stone-drop is the image to close every session with — and his workaround ("dedicate as the buddhas dedicated") solves the practical problem that three-spheres purity is beyond beginners. A dedication verse the group recites weekly would make this verse lived rather than studied.
 
 ---
 
@@ -305,8 +291,6 @@
 **KM:** [Talk 12](https://unfetteredmind.org/series-chapter/37-practices-12-2006-37p12/) covers the closing verses (vv35–41 in his count) — renunciation, presence, and the flow of awakening.
 
 **DKR (your notes):** *…*
-
-**Across the commentaries:** Tokme Zangpo's closing move — total confidence in the teaching, zero confidence in himself — is itself the last teaching, verse 31 enacted. A fitting final-session reading: the author models the seat you've been trying to hold all along.
 
 ---
 

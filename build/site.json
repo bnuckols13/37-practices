@@ -22,14 +22,16 @@
     "trainingBots": "allow"
   },
   "newsletter": {
-    "_note": "No mailing list exists yet. When one does, put its form POST url in `action` and every verse and article page grows a signup box.",
-    "action": null,
+    "_note": "The book-news sign-up box. It posts to the same Formspree inbox as group registration, marked `list: Book news`. Before the first mailing goes out, move the addresses to a mailing-list service that handles unsubscribing and change `action`. Set `action` to null to take the box off every page.",
+    "action": "https://formspree.io/f/mqpbbobj",
     "emailField": "email",
     "heading": "Get the English edition news",
-    "body": "One email when Olga's book is out in English, and one when a new Q&A with her is scheduled."
+    "body": "One email when Olga's book is out in English, and one when a new Q&A with her is scheduled.",
+    "note": "Your address goes to Lena and is used only for this."
   },
 
-  "versesRevised": "2026-12-14",
+  "versesRevised": "2026-12-25",
+  "handoutPdf": "/assets/37-practices-group-handout.pdf",
 
   "defaultAuthor": {
     "_note": "Byline on Learn articles. Lena's call: full byline, first name only, or a sangha byline.",
@@ -97,19 +99,6 @@
       "description": "What 37practices.space collects, why, and how to change your choice.",
       "noindex": true
     }
-  },
-
-  "_verseTitles": "Optional per-verse overrides for the page <title> and H1 when the compendium topic is not what people search for. Keys are verse numbers.",
-  "verseTitles": {
-    "1": "Precious Human Life: Study, Reflect, Meditate",
-    "4": "Impermanence: Letting Go of This Life's Concerns",
-    "7": "Taking Refuge in the Three Jewels",
-    "8": "Karma and the Lower Realms",
-    "10": "Our Mothers' Kindness: Arousing Bodhicitta",
-    "11": "Exchanging Self and Others (Tonglen)",
-    "20": "The Real Enemy Is Your Own Anger",
-    "22": "Appearances Are Mind; Mind Is Beyond Fabrication",
-    "27": "The Perfection of Patience"
   },
 
   "clusters": {
